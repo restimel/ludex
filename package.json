@@ -16,6 +16,7 @@
     "scripts": {
         "dev": "npm run dev -w @ludex/reader",
         "build": "vue-tsc -b && npm run build -w @ludex/reader",
+        "build:pages": "node scripts/build-pages.ts",
         "ludex": "node packages/format/src/cli.ts",
         "type-check": "vue-tsc -b",
         "test": "vitest",

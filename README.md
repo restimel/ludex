@@ -3,6 +3,9 @@
 Ludex aide à comprendre les règles d'un jeu de société : pendant l'explication, il montre les
 éléments du jeu et les endroits de la table dont la règle parle.
 
+**[Essayer Ludex en ligne](https://restimel.github.io/ludex/)**, avec le jeu de démonstration
+_Demo ex Machina_.
+
 ## Structure
 
 - `packages/format` : le format Ludex (types, schéma, validateur), partagé.
@@ -99,6 +102,18 @@ validateur. Dans le texte, ces liens sont soulignés en rouge, avec la raison au
 Pas de Tailwind. Toutes les couleurs et tailles sont des variables CSS définies dans
 `packages/ui/src/styles/tokens.css`. Stylelint refuse les valeurs en dur ailleurs. Un même sens
 correspond à un seul composant de base (`packages/ui/src/components/`).
+
+## Site en ligne
+
+Le site est publié par GitHub Pages sur <https://restimel.github.io/ludex/>, depuis la branche
+`gh-pages`. Cette branche ne contient que le site construit : ne la modifiez pas à la main.
+
+```sh
+npm run build:pages         # construit le site et le commite dans la branche locale gh-pages
+git push origin gh-pages    # le met en ligne
+```
+
+Le site ne propose que le paquet vitrine de `examples/`.
 
 ## Licence
 
