@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Georgia, serif">
+<rect width="1000" height="620" rx="16" fill="#ecdfc0"/>
+<g transform="translate(40,20) scale(0.75)"><rect x="14" y="14" width="92" height="92" rx="16" fill="#f4ecd8" stroke="#a87a2e" stroke-width="6"/><circle cx="38" cy="38" r="9" fill="#2e2925"/><circle cx="82" cy="82" r="9" fill="#2e2925"/></g>
+<g transform="translate(268,26) scale(0.6333)"><circle cx="60" cy="60" r="56" fill="#3f7f73" stroke="#a87a2e" stroke-width="5"/><path d="M50 26 h20 v26 l22 36 a7 7 0 0 1 -6 10 h-52 a7 7 0 0 1 -6 -10 l22 -36 z" fill="#ecdfc0"/><path d="M38 76 h44 l8 13 a4 4 0 0 1 -4 5 h-52 a4 4 0 0 1 -4 -5 z" fill="#4a8fc9"/><circle cx="56" cy="66" r="4" fill="#ecdfc0"/><circle cx="66" cy="58" r="3" fill="#ecdfc0"/></g>
+<g transform="translate(408,26) scale(0.6333)"><circle cx="60" cy="60" r="56" fill="#9a7124" stroke="#a87a2e" stroke-width="5"/><rect x="57" y="26" width="6" height="62" fill="#ecdfc0"/><rect x="26" y="36" width="68" height="5" rx="2" fill="#ecdfc0"/><path d="M30 41 l-10 26 h20 z M90 41 l-10 26 h20 z" fill="none" stroke="#ecdfc0" stroke-width="3"/><path d="M18 67 a12 8 0 0 0 24 0 z M78 67 a12 8 0 0 0 24 0 z" fill="#ecdfc0"/><rect x="42" y="86" width="36" height="8" rx="3" fill="#ecdfc0"/></g>
+<g transform="translate(548,26) scale(0.6333)"><circle cx="60" cy="60" r="56" fill="#a04f22" stroke="#a87a2e" stroke-width="5"/><g transform="rotate(-35 60 60)"><rect x="56" y="38" width="9" height="58" rx="3" fill="#ecdfc0"/><rect x="34" y="26" width="52" height="18" rx="4" fill="#ecdfc0"/></g></g>
+<g transform="translate(688,26) scale(0.6333)"><circle cx="60" cy="60" r="56" fill="#55493f" stroke="#a87a2e" stroke-width="5"/><rect x="32" y="52" width="56" height="42" rx="4" fill="#ecdfc0"/><rect x="70" y="28" width="12" height="26" fill="#ecdfc0"/><circle cx="80" cy="20" r="6" fill="#ecdfc0" opacity="0.7"/><circle cx="90" cy="14" r="5" fill="#ecdfc0" opacity="0.5"/><path d="M46 94 v-16 a14 14 0 0 1 28 0 v16 z" fill="#e0782c"/></g>
+<g transform="translate(828,26) scale(0.6333)"><circle cx="60" cy="60" r="56" fill="#74466f" stroke="#a87a2e" stroke-width="5"/><circle cx="52" cy="38" r="12" fill="#ecdfc0"/><path d="M32 94 v-26 a20 18 0 0 1 40 0 v26 z" fill="#ecdfc0"/><rect x="78" y="54" width="22" height="7" rx="2" fill="#ecdfc0"/><rect x="85.5" y="46.5" width="7" height="22" rx="2" fill="#ecdfc0"/></g>
+<rect x="20" y="125" width="200" height="104" rx="10" fill="#a8322d"/>
+<text x="120" y="185" font-size="22" fill="#ecdfc0" text-anchor="middle" letter-spacing="3" font-weight="bold">FERRUM</text>
+<rect x="250" y="125" width="112" height="104" rx="8" fill="#dccb9f" stroke="#3f7f73" stroke-width="2" opacity="0.6"/>
+<rect x="390" y="125" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#9a7124" stroke-width="4" />
+<g transform="translate(398,159) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<g transform="translate(430,159) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<g transform="translate(462,159) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="530" y="125" width="112" height="104" rx="8" fill="#dccb9f" stroke="#a04f22" stroke-width="2" opacity="0.6"/>
+<rect x="670" y="125" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#55493f" stroke-width="4" />
+<g transform="translate(678,159) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="810" y="125" width="112" height="104" rx="8" fill="#dccb9f" stroke="#74466f" stroke-width="2" opacity="0.6"/>
+<rect x="20" y="245" width="200" height="104" rx="10" fill="#2f5d8a"/>
+<text x="120" y="305" font-size="22" fill="#ecdfc0" text-anchor="middle" letter-spacing="3" font-weight="bold">CUPRUM</text>
+<rect x="250" y="245" width="112" height="104" rx="8" fill="#dccb9f" stroke="#3f7f73" stroke-width="2" opacity="0.6"/>
+<rect x="390" y="245" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#9a7124" stroke-width="4" />
+<g transform="translate(398,279) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="530" y="245" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#a04f22" stroke-width="4" />
+<g transform="translate(538,279) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<g transform="translate(570,279) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<polygon points="626,239 629.4,239.3 631.6,243.9 634.2,245 638.9,243.2 641.6,245.4 640.6,250.4 642,252.8 646.9,254.2 647.7,257.6 644,261 643.8,263.8 646.9,267.8 645.6,271 640.6,271.6 638.7,273.7 638.9,278.8 636,280.6 631.6,278.1 628.8,278.8 626,283 622.6,282.7 620.4,278.1 617.8,277 613.1,278.8 610.4,276.6 611.4,271.6 610,269.2 605.1,267.8 604.3,264.4 608,261 608.2,258.2 605.1,254.2 606.4,251 611.4,250.4 613.3,248.3 613.1,243.2 616,241.4 620.4,243.9 623.2,243.2" fill="#d9b062" stroke="#a87a2e" stroke-width="2"/>
+<text x="626" y="268" font-size="18" fill="#3a2f25" text-anchor="middle" font-weight="bold">+1</text>
+<rect x="670" y="245" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#55493f" stroke-width="4" />
+<g transform="translate(678,279) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="810" y="245" width="112" height="104" rx="8" fill="#dccb9f" stroke="#74466f" stroke-width="2" opacity="0.6"/>
+<rect x="20" y="365" width="200" height="104" rx="10" fill="#3f7d3a"/>
+<text x="120" y="425" font-size="22" fill="#ecdfc0" text-anchor="middle" letter-spacing="3" font-weight="bold">ARGENTUM</text>
+<rect x="250" y="365" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#3f7f73" stroke-width="4" />
+<g transform="translate(258,399) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<g transform="translate(290,399) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="390" y="365" width="112" height="104" rx="8" fill="#dccb9f" stroke="#9a7124" stroke-width="2" opacity="0.6"/>
+<rect x="530" y="365" width="112" height="104" rx="8" fill="#dccb9f" stroke="#a04f22" stroke-width="2" opacity="0.6"/>
+<rect x="670" y="365" width="112" height="104" rx="8" fill="#ecdfc0" stroke="#55493f" stroke-width="4" />
+<g transform="translate(678,399) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<g transform="translate(710,399) scale(1)"><circle cx="20" cy="8" r="7" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#d9b062" stroke="#2e2925" stroke-width="1.5"/></g>
+<rect x="810" y="365" width="112" height="104" rx="8" fill="#dccb9f" stroke="#74466f" stroke-width="2" opacity="0.6"/>
+<rect x="20" y="490" width="960" height="110" rx="12" fill="#2e2925"/>
+<text x="120" y="560" font-size="44" fill="#d9b062" text-anchor="middle" letter-spacing="3" font-weight="bold">Σ</text>
+<circle cx="306" cy="545" r="38" fill="#d9b062" stroke="#a87a2e" stroke-width="4"/>
+<text x="306" y="562" font-size="44" fill="#3a2f25" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="446" cy="545" r="38" fill="#d9b062" stroke="#a87a2e" stroke-width="4"/>
+<text x="446" y="562" font-size="44" fill="#3a2f25" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="586" cy="545" r="38" fill="#d9b062" stroke="#a87a2e" stroke-width="4"/>
+<text x="586" y="562" font-size="44" fill="#3a2f25" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="726" cy="545" r="38" fill="#d9b062" stroke="#a87a2e" stroke-width="4"/>
+<text x="726" y="562" font-size="44" fill="#3a2f25" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="866" cy="545" r="38" fill="#d9b062" stroke="#a87a2e" stroke-width="4"/>
+<text x="866" y="562" font-size="44" fill="#3a2f25" text-anchor="middle" font-weight="bold">0</text>
+</svg>

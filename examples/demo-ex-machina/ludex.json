@@ -1,0 +1,3296 @@
+{
+    "$schema": "../../packages/format/schema/ludex.schema.json",
+    "format": 1,
+    "id": "demo-ex-machina",
+    "version": "0.1",
+    "languages": ["fr", "en"],
+    "game": {
+        "title": { "fr": "Demo ex Machina", "en": "Demo ex Machina" },
+        "subtitle": { "fr": "Une démonstration de Ludex", "en": "A Ludex showcase" },
+        "description": {
+            "fr": "Dans la cité-usine de *Civitas Machinarum*, chaque guilde programme en secret le travail de ses ouvriers. Mais ce sont les choix de **toutes** les guildes qui décident quelles actions auront lieu dans la semaine.\n\nUn jeu imaginaire, écrit pour montrer ce que Ludex sait faire.",
+            "en": "In the factory city of *Civitas Machinarum*, each guild secretly programs the work of its workers. But the choices of **all** the guilds decide which actions take place during the week.\n\nAn imaginary game, written to show what Ludex can do."
+        },
+        "designers": ["Benoit Mariat"],
+        "year": 2026,
+        "players": { "min": 2, "max": 5 },
+        "duration": { "min": 60, "max": 90 },
+        "minAge": 12,
+        "cover": "cover",
+        "credits": [
+            { "role": { "fr": "Règles", "en": "Rules" }, "names": ["Benoit Mariat"] },
+            {
+                "role": {
+                    "fr": "Illustrations et paquet Ludex",
+                    "en": "Illustrations and Ludex package"
+                },
+                "names": ["Ludex"]
+            }
+        ],
+        "links": [
+            {
+                "label": { "fr": "Le steampunk (Wikipédia)", "en": "Steampunk (Wikipedia)" },
+                "url": "https://en.wikipedia.org/wiki/Steampunk"
+            },
+            {
+                "label": {
+                    "fr": "Deus ex machina (Wikipédia)",
+                    "en": "Deus ex machina (Wikipedia)"
+                },
+                "url": "https://en.wikipedia.org/wiki/Deus_ex_machina"
+            }
+        ]
+    },
+    "modules": [
+        {
+            "id": "automaton",
+            "kind": "variant",
+            "name": { "fr": "Guilde automate", "en": "Automaton guild" },
+            "description": {
+                "fr": "À deux, une guilde automate pousse chaque semaine un type d’action au hasard. Les types sont plus disputés.",
+                "en": "With two players, an automaton guild pushes a random action type each week. The types are more contested."
+            },
+            "when": { "players": [2] }
+        },
+        {
+            "id": "fixed-clock",
+            "kind": "variant",
+            "name": { "fr": "Horloge réglée", "en": "Set Clock" },
+            "description": {
+                "fr": "Pas de dé : chaque semaine, 3 types d’action sont déclenchés. Pour une première partie.",
+                "en": "No die: each week, 3 action types are triggered. For a first game."
+            }
+        },
+        {
+            "id": "airships",
+            "kind": "expansion",
+            "name": { "fr": "Dirigeables", "en": "Airships" },
+            "description": {
+                "fr": "Un sixième type d’action, l’Expédition, et une nouvelle phase : le retour des dirigeables.",
+                "en": "A sixth action type, the Expedition, and a new phase: the return of the airships."
+            }
+        },
+        {
+            "id": "mad-inventor",
+            "kind": "promo",
+            "name": { "fr": "L’Inventeur fou", "en": "The Mad Inventor" },
+            "description": {
+                "fr": "Une carte Explorator déclenchée par l’Expédition : il faut l’extension Dirigeables. Elle choisit la valeur du dé, ce qui n’a pas de sens avec l’Horloge réglée.",
+                "en": "An Explorator card triggered by the Expedition: it needs the Airships expansion. It chooses the value of the die, which makes no sense with the Set Clock."
+            },
+            "requires": ["airships"],
+            "incompatibleWith": ["fixed-clock"]
+        }
+    ],
+    "assets": [
+        {
+            "id": "cover",
+            "path": "assets/cover.svg",
+            "width": 800,
+            "height": 500,
+            "alt": {
+                "fr": "Demo ex Machina : un dirigeable au-dessus des engrenages de la cité",
+                "en": "Demo ex Machina: an airship above the gears of the city"
+            }
+        },
+        {
+            "id": "city-board",
+            "path": "assets/boards/city-board.svg",
+            "width": 1200,
+            "height": 900,
+            "alt": {
+                "fr": "Le plateau commun : Horloge, Ordo, marché, arbre technologique, Grande Machine, tension",
+                "en": "The city board: Clock, Ordo, market, technology tree, Great Machine, unrest"
+            }
+        },
+        {
+            "id": "guild-board",
+            "path": "assets/boards/guild-board.svg",
+            "width": 1000,
+            "height": 520,
+            "alt": { "fr": "Le plateau de la guilde Ferrum", "en": "The board of the Ferrum guild" }
+        },
+        {
+            "id": "table",
+            "path": "assets/boards/table.svg",
+            "width": 1200,
+            "height": 800,
+            "alt": {
+                "fr": "La table pour cinq guildes, avec la réserve et la boîte",
+                "en": "The table for five guilds, with the supply and the box"
+            }
+        },
+        {
+            "id": "example-reveal",
+            "path": "assets/examples/example-reveal.svg",
+            "width": 1000,
+            "height": 620,
+            "alt": {
+                "fr": "Les programmes révélés de trois guildes et la force de chaque type",
+                "en": "The revealed programs of three guilds and the strength of each type"
+            }
+        },
+        {
+            "id": "example-order",
+            "path": "assets/examples/example-order.svg",
+            "width": 1000,
+            "height": 340,
+            "alt": {
+                "fr": "L’Ordo de l’exemple : Commerce et Production déclenchés, Construction en heures supplémentaires",
+                "en": "The Ordo of the example: Trade and Production triggered, Construction on overtime"
+            }
+        },
+        { "id": "icon-research", "path": "assets/icons/research.svg", "width": 120, "height": 120 },
+        { "id": "icon-trade", "path": "assets/icons/trade.svg", "width": 120, "height": 120 },
+        { "id": "icon-build", "path": "assets/icons/build.svg", "width": 120, "height": 120 },
+        { "id": "icon-produce", "path": "assets/icons/produce.svg", "width": 120, "height": 120 },
+        { "id": "icon-recruit", "path": "assets/icons/recruit.svg", "width": 120, "height": 120 },
+        {
+            "id": "icon-expedition",
+            "path": "assets/icons/expedition.svg",
+            "width": 120,
+            "height": 120
+        },
+        { "id": "icon-coin", "path": "assets/icons/coin.svg", "width": 120, "height": 120 },
+        { "id": "icon-food", "path": "assets/icons/food.svg", "width": 120, "height": 120 },
+        { "id": "icon-coal", "path": "assets/icons/coal.svg", "width": 120, "height": 120 },
+        { "id": "icon-brass", "path": "assets/icons/brass.svg", "width": 120, "height": 120 },
+        { "id": "icon-science", "path": "assets/icons/science.svg", "width": 120, "height": 120 },
+        { "id": "icon-unrest", "path": "assets/icons/unrest.svg", "width": 120, "height": 120 },
+        { "id": "icon-prestige", "path": "assets/icons/prestige.svg", "width": 120, "height": 120 },
+        { "id": "die", "path": "assets/tokens/die.svg", "width": 120, "height": 120 },
+        { "id": "worker", "path": "assets/tokens/worker.svg", "width": 120, "height": 120 },
+        { "id": "whistle", "path": "assets/tokens/whistle.svg", "width": 120, "height": 120 },
+        { "id": "screen", "path": "assets/tokens/screen.svg", "width": 120, "height": 120 },
+        {
+            "id": "machine-part",
+            "path": "assets/tokens/machine-part.svg",
+            "width": 120,
+            "height": 120
+        },
+        { "id": "tech-tile", "path": "assets/tokens/tech-tile.svg", "width": 120, "height": 120 },
+        {
+            "id": "type-marker",
+            "path": "assets/tokens/type-marker.svg",
+            "width": 120,
+            "height": 120
+        },
+        { "id": "airship", "path": "assets/tokens/airship.svg", "width": 120, "height": 120 },
+        {
+            "id": "tech-back",
+            "path": "assets/techs/back.svg",
+            "width": 300,
+            "height": 330,
+            "alt": {
+                "fr": "Le dos d’une technologie révolutionnaire",
+                "en": "The back of a revolutionary technology"
+            }
+        },
+        {
+            "id": "tech-overtime",
+            "path": "assets/techs/fr/overtime.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Heures supplémentaires", "en": "Overtime tile" },
+            "localized": {
+                "fr": "assets/techs/fr/overtime.svg",
+                "en": "assets/techs/en/overtime.svg"
+            }
+        },
+        {
+            "id": "tech-dice-engineer",
+            "path": "assets/techs/fr/dice-engineer.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Ingénieur du hasard", "en": "Chance Engineer tile" },
+            "localized": {
+                "fr": "assets/techs/fr/dice-engineer.svg",
+                "en": "assets/techs/en/dice-engineer.svg"
+            }
+        },
+        {
+            "id": "tech-canteen",
+            "path": "assets/techs/fr/canteen.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Cantine populaire", "en": "People’s Canteen tile" },
+            "localized": {
+                "fr": "assets/techs/fr/canteen.svg",
+                "en": "assets/techs/en/canteen.svg"
+            }
+        },
+        {
+            "id": "tech-gas-lamps",
+            "path": "assets/techs/fr/gas-lamps.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Lanternes à gaz", "en": "Gas Lamps tile" },
+            "localized": {
+                "fr": "assets/techs/fr/gas-lamps.svg",
+                "en": "assets/techs/en/gas-lamps.svg"
+            }
+        },
+        {
+            "id": "tech-steam-engine",
+            "path": "assets/techs/fr/steam-engine.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Machine à vapeur", "en": "Steam Engine tile" },
+            "localized": {
+                "fr": "assets/techs/fr/steam-engine.svg",
+                "en": "assets/techs/en/steam-engine.svg"
+            }
+        },
+        {
+            "id": "tech-telegraph",
+            "path": "assets/techs/fr/telegraph.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Télégraphe", "en": "Telegraph tile" },
+            "localized": {
+                "fr": "assets/techs/fr/telegraph.svg",
+                "en": "assets/techs/en/telegraph.svg"
+            }
+        },
+        {
+            "id": "tech-difference-engine",
+            "path": "assets/techs/fr/difference-engine.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Machine à différences", "en": "Difference Engine tile" },
+            "localized": {
+                "fr": "assets/techs/fr/difference-engine.svg",
+                "en": "assets/techs/en/difference-engine.svg"
+            }
+        },
+        {
+            "id": "tech-ether-core",
+            "path": "assets/techs/fr/ether-core.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Cœur d’Éther", "en": "Ether Core tile" },
+            "localized": {
+                "fr": "assets/techs/fr/ether-core.svg",
+                "en": "assets/techs/en/ether-core.svg"
+            }
+        },
+        {
+            "id": "tech-clockwork-workers",
+            "path": "assets/techs/fr/clockwork-workers.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Ouvriers mécaniques", "en": "Clockwork Workers tile" },
+            "localized": {
+                "fr": "assets/techs/fr/clockwork-workers.svg",
+                "en": "assets/techs/en/clockwork-workers.svg"
+            }
+        },
+        {
+            "id": "tech-orator",
+            "path": "assets/techs/fr/orator.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Grand Orateur", "en": "Great Orator tile" },
+            "localized": { "fr": "assets/techs/fr/orator.svg", "en": "assets/techs/en/orator.svg" }
+        },
+        {
+            "id": "tech-oracle",
+            "path": "assets/techs/fr/oracle.svg",
+            "width": 300,
+            "height": 330,
+            "alt": { "fr": "Tuile Oracle mécanique", "en": "Mechanical Oracle tile" },
+            "localized": { "fr": "assets/techs/fr/oracle.svg", "en": "assets/techs/en/oracle.svg" }
+        },
+        {
+            "id": "card-research-base",
+            "path": "assets/cards/fr/research-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Laboratoire", "en": "Laboratory card" },
+            "localized": {
+                "fr": "assets/cards/fr/research-base.svg",
+                "en": "assets/cards/en/research-base.svg"
+            }
+        },
+        {
+            "id": "card-trade-base",
+            "path": "assets/cards/fr/trade-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Comptoir", "en": "Trading Post card" },
+            "localized": {
+                "fr": "assets/cards/fr/trade-base.svg",
+                "en": "assets/cards/en/trade-base.svg"
+            }
+        },
+        {
+            "id": "card-build-base",
+            "path": "assets/cards/fr/build-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Atelier de montage", "en": "Assembly Shop card" },
+            "localized": {
+                "fr": "assets/cards/fr/build-base.svg",
+                "en": "assets/cards/en/build-base.svg"
+            }
+        },
+        {
+            "id": "card-produce-base",
+            "path": "assets/cards/fr/produce-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Fonderie", "en": "Foundry card" },
+            "localized": {
+                "fr": "assets/cards/fr/produce-base.svg",
+                "en": "assets/cards/en/produce-base.svg"
+            }
+        },
+        {
+            "id": "card-recruit-base",
+            "path": "assets/cards/fr/recruit-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Bureau d’embauche", "en": "Hiring Office card" },
+            "localized": {
+                "fr": "assets/cards/fr/recruit-base.svg",
+                "en": "assets/cards/en/recruit-base.svg"
+            }
+        },
+        {
+            "id": "card-expedition-base",
+            "path": "assets/cards/fr/expedition-base.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Hangar", "en": "Hangar card" },
+            "localized": {
+                "fr": "assets/cards/fr/expedition-base.svg",
+                "en": "assets/cards/en/expedition-base.svg"
+            }
+        },
+        {
+            "id": "card-blast-furnace",
+            "path": "assets/cards/fr/blast-furnace.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Haut-fourneau", "en": "Blast Furnace card" },
+            "localized": {
+                "fr": "assets/cards/fr/blast-furnace.svg",
+                "en": "assets/cards/en/blast-furnace.svg"
+            }
+        },
+        {
+            "id": "card-guild-exchange",
+            "path": "assets/cards/fr/guild-exchange.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Bourse des guildes", "en": "Guild Exchange card" },
+            "localized": {
+                "fr": "assets/cards/fr/guild-exchange.svg",
+                "en": "assets/cards/en/guild-exchange.svg"
+            }
+        },
+        {
+            "id": "card-cog-academy",
+            "path": "assets/cards/fr/cog-academy.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Académie des rouages", "en": "Cog Academy card" },
+            "localized": {
+                "fr": "assets/cards/fr/cog-academy.svg",
+                "en": "assets/cards/en/cog-academy.svg"
+            }
+        },
+        {
+            "id": "card-steam-crane",
+            "path": "assets/cards/fr/steam-crane.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Grue à vapeur", "en": "Steam Crane card" },
+            "localized": {
+                "fr": "assets/cards/fr/steam-crane.svg",
+                "en": "assets/cards/en/steam-crane.svg"
+            }
+        },
+        {
+            "id": "card-press-gang",
+            "path": "assets/cards/fr/press-gang.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Racoleurs", "en": "Press Gang card" },
+            "localized": {
+                "fr": "assets/cards/fr/press-gang.svg",
+                "en": "assets/cards/en/press-gang.svg"
+            }
+        },
+        {
+            "id": "card-smuggler",
+            "path": "assets/cards/fr/smuggler.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Contrebandier", "en": "Smuggler card" },
+            "localized": {
+                "fr": "assets/cards/fr/smuggler.svg",
+                "en": "assets/cards/en/smuggler.svg"
+            }
+        },
+        {
+            "id": "card-industrial-spy",
+            "path": "assets/cards/fr/industrial-spy.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte Espion industriel", "en": "Industrial Spy card" },
+            "localized": {
+                "fr": "assets/cards/fr/industrial-spy.svg",
+                "en": "assets/cards/en/industrial-spy.svg"
+            }
+        },
+        {
+            "id": "card-mad-inventor",
+            "path": "assets/cards/fr/mad-inventor.svg",
+            "width": 500,
+            "height": 700,
+            "alt": { "fr": "Carte L’Inventeur fou", "en": "The Mad Inventor card" },
+            "localized": {
+                "fr": "assets/cards/fr/mad-inventor.svg",
+                "en": "assets/cards/en/mad-inventor.svg"
+            }
+        }
+    ],
+    "scenes": [
+        {
+            "id": "table",
+            "title": { "fr": "La table", "en": "The table" },
+            "asset": "table",
+            "zones": [
+                {
+                    "id": "city-board",
+                    "label": { "fr": "Plateau commun", "en": "City board" },
+                    "rect": { "x": 0.275, "y": 0.2438, "width": 0.45, "height": 0.5063 }
+                },
+                {
+                    "id": "seat-1",
+                    "label": { "fr": "Place 1", "en": "Seat 1" },
+                    "rect": { "x": 0.375, "y": 0.7813, "width": 0.25, "height": 0.195 }
+                },
+                {
+                    "id": "seat-2",
+                    "label": { "fr": "Place 2", "en": "Seat 2" },
+                    "rect": { "x": 0.525, "y": 0.025, "width": 0.25, "height": 0.195 }
+                },
+                {
+                    "id": "seat-3",
+                    "label": { "fr": "Place 3", "en": "Seat 3" },
+                    "rect": { "x": 0.0333, "y": 0.3125, "width": 0.13, "height": 0.375 },
+                    "when": { "players": [3, 4, 5] }
+                },
+                {
+                    "id": "seat-4",
+                    "label": { "fr": "Place 4", "en": "Seat 4" },
+                    "rect": { "x": 0.8367, "y": 0.3125, "width": 0.13, "height": 0.375 },
+                    "when": { "players": [4, 5] }
+                },
+                {
+                    "id": "seat-5",
+                    "label": { "fr": "Place 5", "en": "Seat 5" },
+                    "rect": { "x": 0.225, "y": 0.025, "width": 0.25, "height": 0.195 },
+                    "when": { "players": [5] }
+                },
+                {
+                    "id": "automaton-seat",
+                    "label": { "fr": "Place de l’automate", "en": "Automaton seat" },
+                    "step": "setup-automaton",
+                    "rect": { "x": 0.0333, "y": 0.3125, "width": 0.13, "height": 0.375 },
+                    "when": { "all": [{ "module": "automaton" }, { "players": [2] }] }
+                },
+                {
+                    "id": "screen",
+                    "label": { "fr": "Paravent", "en": "Screen" },
+                    "rect": { "x": 0.6375, "y": 0.8188, "width": 0.0833, "height": 0.125 }
+                },
+                {
+                    "id": "supply",
+                    "label": { "fr": "Réserve générale", "en": "General supply" },
+                    "step": "setup-supply",
+                    "rect": { "x": 0.0217, "y": 0.745, "width": 0.2317, "height": 0.235 }
+                },
+                {
+                    "id": "game-box",
+                    "label": { "fr": "Boîte du jeu", "en": "Game box" },
+                    "rect": { "x": 0.7467, "y": 0.7575, "width": 0.2317, "height": 0.2225 }
+                }
+            ]
+        },
+        {
+            "id": "city",
+            "title": { "fr": "Le plateau commun", "en": "The city board" },
+            "asset": "city-board",
+            "zones": [
+                {
+                    "id": "clock",
+                    "label": { "fr": "Horologium (l’Horloge)", "en": "Horologium (the Clock)" },
+                    "step": "city-clock",
+                    "polygon": [
+                        [0.2967, 0.2389],
+                        [0.2868, 0.3052],
+                        [0.2586, 0.3615],
+                        [0.2164, 0.399],
+                        [0.1667, 0.4122],
+                        [0.1169, 0.399],
+                        [0.0747, 0.3615],
+                        [0.0466, 0.3052],
+                        [0.0367, 0.2389],
+                        [0.0466, 0.1726],
+                        [0.0747, 0.1163],
+                        [0.1169, 0.0787],
+                        [0.1667, 0.0656],
+                        [0.2164, 0.0787],
+                        [0.2586, 0.1163],
+                        [0.2868, 0.1726]
+                    ]
+                },
+                {
+                    "id": "die-space",
+                    "label": { "fr": "Emplacement du dé", "en": "Die space" },
+                    "step": "city-clock",
+                    "rect": { "x": 0.1333, "y": 0.1944, "width": 0.0667, "height": 0.0889 }
+                },
+                {
+                    "id": "tie-order",
+                    "label": { "fr": "Ordre de départage", "en": "Tie order" },
+                    "step": "city-clock",
+                    "rect": { "x": 0.0333, "y": 0.4367, "width": 0.2667, "height": 0.0667 }
+                },
+                {
+                    "id": "order-track",
+                    "label": { "fr": "Ordo (piste de l’ordre)", "en": "Ordo (order track)" },
+                    "step": "city-ordo",
+                    "rect": { "x": 0.3333, "y": 0.0944, "width": 0.5333, "height": 0.1667 }
+                },
+                {
+                    "id": "order-slot-6",
+                    "label": { "fr": "Ordo, case VI", "en": "Ordo, space VI" },
+                    "step": "city-ordo",
+                    "rect": { "x": 0.8692, "y": 0.1244, "width": 0.1083, "height": 0.1356 },
+                    "when": { "module": "airships" }
+                },
+                {
+                    "id": "market-deck",
+                    "label": { "fr": "Pioche du marché", "en": "Market deck" },
+                    "step": "city-market",
+                    "rect": { "x": 0.335, "y": 0.3156, "width": 0.0967, "height": 0.1711 }
+                },
+                {
+                    "id": "market",
+                    "label": { "fr": "Mercatus (le marché)", "en": "Mercatus (the market)" },
+                    "step": "city-market",
+                    "rect": { "x": 0.435, "y": 0.3156, "width": 0.4167, "height": 0.1711 }
+                },
+                {
+                    "id": "market-extra",
+                    "label": { "fr": "Cinquième case du marché", "en": "Fifth market space" },
+                    "step": "city-market",
+                    "rect": { "x": 0.8517, "y": 0.3156, "width": 0.105, "height": 0.1711 },
+                    "when": { "any": [{ "players": [5] }, { "module": "airships" }] }
+                },
+                {
+                    "id": "minor-techs",
+                    "label": { "fr": "Technologies mineures", "en": "Minor technologies" },
+                    "step": "ref-minor-techs",
+                    "rect": { "x": 0.0292, "y": 0.7978, "width": 0.3458, "height": 0.1156 }
+                },
+                {
+                    "id": "major-techs",
+                    "label": { "fr": "Technologies majeures", "en": "Major technologies" },
+                    "step": "ref-major-techs",
+                    "rect": { "x": 0.0733, "y": 0.6889, "width": 0.2583, "height": 0.1156 }
+                },
+                {
+                    "id": "revolutionary-techs",
+                    "label": {
+                        "fr": "Technologies révolutionnaires",
+                        "en": "Revolutionary technologies"
+                    },
+                    "step": "ref-revolutionary-techs",
+                    "polygon": [
+                        [0.1583, 0.58],
+                        [0.2458, 0.58],
+                        [0.2833, 0.6089],
+                        [0.2833, 0.6667],
+                        [0.2458, 0.6956],
+                        [0.1583, 0.6956],
+                        [0.1208, 0.6667],
+                        [0.1208, 0.6089]
+                    ]
+                },
+                {
+                    "id": "great-machine",
+                    "label": {
+                        "fr": "Machina magna (la Grande Machine)",
+                        "en": "Machina magna (the Great Machine)"
+                    },
+                    "step": "city-machine",
+                    "polygon": [
+                        [0.7075, 0.7222],
+                        [0.6968, 0.7941],
+                        [0.6663, 0.855],
+                        [0.6206, 0.8957],
+                        [0.5667, 0.91],
+                        [0.5128, 0.8957],
+                        [0.4671, 0.855],
+                        [0.4366, 0.7941],
+                        [0.4258, 0.7222],
+                        [0.4366, 0.6504],
+                        [0.4671, 0.5894],
+                        [0.5128, 0.5487],
+                        [0.5667, 0.5344],
+                        [0.6206, 0.5487],
+                        [0.6663, 0.5894],
+                        [0.6968, 0.6504]
+                    ]
+                },
+                {
+                    "id": "unrest-track",
+                    "label": {
+                        "fr": "Tumultus (piste de tension)",
+                        "en": "Tumultus (unrest track)"
+                    },
+                    "step": "city-unrest",
+                    "rect": { "x": 0.7317, "y": 0.57, "width": 0.07, "height": 0.3222 }
+                },
+                {
+                    "id": "riot-space",
+                    "label": { "fr": "Case de l’Émeute", "en": "Riot space" },
+                    "step": "city-unrest",
+                    "rect": { "x": 0.7317, "y": 0.5411, "width": 0.07, "height": 0.0333 }
+                },
+                {
+                    "id": "hiring-hall",
+                    "label": {
+                        "fr": "Officium (bureau d’embauche)",
+                        "en": "Officium (hiring hall)"
+                    },
+                    "step": "city-hall",
+                    "rect": { "x": 0.82, "y": 0.5356, "width": 0.16, "height": 0.18 }
+                },
+                {
+                    "id": "docks",
+                    "label": {
+                        "fr": "Portus aerius (les docks)",
+                        "en": "Portus aerius (the docks)"
+                    },
+                    "step": "city-hall",
+                    "rect": { "x": 0.82, "y": 0.7267, "width": 0.16, "height": 0.1856 },
+                    "when": { "module": "airships" }
+                },
+                {
+                    "id": "prestige-track",
+                    "label": { "fr": "Piste de prestige", "en": "Prestige track" },
+                    "step": "goal",
+                    "rect": { "x": 0.02, "y": 0.9244, "width": 0.96, "height": 0.06 }
+                }
+            ]
+        },
+        {
+            "id": "guild",
+            "title": { "fr": "Un plateau de guilde", "en": "A guild board" },
+            "asset": "guild-board",
+            "zones": [
+                {
+                    "id": "program-slots",
+                    "label": { "fr": "Emplacements de programmation", "en": "Program slots" },
+                    "step": "guild-program",
+                    "rect": { "x": 0.022, "y": 0.1346, "width": 0.594, "height": 0.4385 }
+                },
+                {
+                    "id": "spy-slot",
+                    "label": { "fr": "Emplacement Explorator", "en": "Explorator slot" },
+                    "step": "guild-program",
+                    "rect": { "x": 0.614, "y": 0.1346, "width": 0.12, "height": 0.4385 }
+                },
+                {
+                    "id": "dormitory",
+                    "label": {
+                        "fr": "Dormitorium (le dortoir)",
+                        "en": "Dormitorium (the dormitory)"
+                    },
+                    "step": "guild-dormitory",
+                    "rect": { "x": 0.754, "y": 0.1385, "width": 0.227, "height": 0.45 }
+                },
+                {
+                    "id": "warehouse",
+                    "label": { "fr": "Horreum (l’entrepôt)", "en": "Horreum (the warehouse)" },
+                    "step": "guild-warehouse",
+                    "rect": { "x": 0.019, "y": 0.6, "width": 0.552, "height": 0.3731 }
+                },
+                {
+                    "id": "workshops",
+                    "label": {
+                        "fr": "Officinae (les ateliers)",
+                        "en": "Officinae (the workshops)"
+                    },
+                    "step": "guild-workshops",
+                    "rect": { "x": 0.574, "y": 0.6, "width": 0.222, "height": 0.3731 }
+                },
+                {
+                    "id": "patents",
+                    "label": {
+                        "fr": "Diplomata (les technologies)",
+                        "en": "Diplomata (the technologies)"
+                    },
+                    "step": "guild-workshops",
+                    "rect": { "x": 0.799, "y": 0.6, "width": 0.182, "height": 0.3731 }
+                }
+            ]
+        },
+        {
+            "id": "card",
+            "title": { "fr": "Une carte d’action", "en": "An action card" },
+            "asset": "card-blast-furnace",
+            "zones": [
+                {
+                    "id": "card-type",
+                    "label": { "fr": "Type d’action", "en": "Action type" },
+                    "step": "card-anatomy-type",
+                    "rect": { "x": 0.04, "y": 0.0286, "width": 0.268, "height": 0.1914 }
+                },
+                {
+                    "id": "card-modifier",
+                    "label": { "fr": "Modificateur", "en": "Modifier" },
+                    "step": "card-anatomy-modifier",
+                    "rect": { "x": 0.696, "y": 0.0286, "width": 0.268, "height": 0.1914 }
+                },
+                {
+                    "id": "card-name",
+                    "label": { "fr": "Nom", "en": "Name" },
+                    "step": "card-anatomy-effect",
+                    "rect": { "x": 0.052, "y": 0.2343, "width": 0.896, "height": 0.1057 }
+                },
+                {
+                    "id": "card-effect",
+                    "label": { "fr": "Effet", "en": "Effect" },
+                    "step": "card-anatomy-effect",
+                    "rect": { "x": 0.052, "y": 0.6286, "width": 0.896, "height": 0.2629 }
+                },
+                {
+                    "id": "card-cost",
+                    "label": { "fr": "Coût", "en": "Cost" },
+                    "step": "card-anatomy-cost",
+                    "rect": { "x": 0.092, "y": 0.8886, "width": 0.136, "height": 0.0971 }
+                },
+                {
+                    "id": "card-kind",
+                    "label": { "fr": "Famille", "en": "Family" },
+                    "step": "card-anatomy-cost",
+                    "rect": { "x": 0.6, "y": 0.9086, "width": 0.36, "height": 0.06 }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "id": "city-board",
+            "name": { "fr": "Plateau commun", "en": "City board" },
+            "asset": "city-board",
+            "quantity": 1,
+            "description": {
+                "fr": "La cité : l’Horloge, l’Ordo, le marché, l’arbre technologique, la Grande Machine, le Tumultus, l’Officium et la piste de prestige.",
+                "en": "The city: the Clock, the Ordo, the market, the technology tree, the Great Machine, the Tumultus, the Officium and the prestige track."
+            }
+        },
+        {
+            "id": "guild-board",
+            "name": { "fr": "Plateau de guilde", "en": "Guild board" },
+            "asset": "guild-board",
+            "quantity": 5,
+            "description": {
+                "fr": "Un par [guilde](@term:guild), en cinq couleurs : Ferrum, Cuprum, Argentum, Aurum et Plumbum.",
+                "en": "One per [guild](@term:guild), in five colors: Ferrum, Cuprum, Argentum, Aurum and Plumbum."
+            }
+        },
+        {
+            "id": "screen",
+            "name": { "fr": "Paravent", "en": "Screen" },
+            "asset": "screen",
+            "quantity": 5,
+            "description": {
+                "fr": "Il cache votre programme jusqu’à la Révélation.",
+                "en": "It hides your program until the Reveal."
+            }
+        },
+        {
+            "id": "clock-die",
+            "name": { "fr": "Dé de l’Horloge", "en": "Clock die" },
+            "asset": "die",
+            "quantity": 1,
+            "description": {
+                "fr": "Un dé à six faces : 1, 2, 2, 3, 3 et 4. Il donne le nombre de types d’action [déclenchés](@term:triggered) dans la semaine.",
+                "en": "A six-sided die: 1, 2, 2, 3, 3 and 4. It gives the number of action types [triggered](@term:triggered) during the week."
+            }
+        },
+        {
+            "id": "worker",
+            "name": { "fr": "Ouvrier", "en": "Worker" },
+            "asset": "worker",
+            "quantity": 40,
+            "description": {
+                "fr": "Les ouvriers n’ont pas de couleur : ils appartiennent à la guilde dont ils occupent le plateau.",
+                "en": "Workers have no color: they belong to the guild whose board they are on."
+            }
+        },
+        {
+            "id": "whistle",
+            "name": { "fr": "Sifflet du contremaître", "en": "Foreman’s whistle" },
+            "asset": "whistle",
+            "quantity": 1,
+            "description": {
+                "fr": "Il départage les égalités de [priorité](@term:priority). Il passe à la guilde de gauche à chaque fin de semaine.",
+                "en": "It breaks ties in [priority](@term:priority). It passes to the guild on the left at the end of each week."
+            }
+        },
+        {
+            "id": "type-marker",
+            "name": { "fr": "Marqueur de type", "en": "Type marker" },
+            "asset": "type-marker",
+            "quantity": 6,
+            "description": {
+                "fr": "Un par type d’action. On les pose sur l’Ordo pour classer les types. Le sixième sert à l’extension Dirigeables.",
+                "en": "One per action type. They go on the Ordo to rank the types. The sixth one is for the Airships expansion."
+            }
+        },
+        {
+            "id": "resource-marker",
+            "name": { "fr": "Marqueur de ressource", "en": "Resource marker" },
+            "quantity": 25,
+            "description": {
+                "fr": "5 par guilde, un par piste de l’Horreum : [pièces](@term:coin), [nourriture](@term:food), [charbon](@term:coal), [laiton](@term:brass) et [science](@term:science).",
+                "en": "5 per guild, one per track of the Horreum: [coins](@term:coin), [food](@term:food), [coal](@term:coal), [brass](@term:brass) and [science](@term:science)."
+            }
+        },
+        {
+            "id": "prestige-marker",
+            "name": { "fr": "Marqueur de prestige", "en": "Prestige marker" },
+            "quantity": 5,
+            "description": {
+                "fr": "Un par guilde, sur la piste de prestige.",
+                "en": "One per guild, on the prestige track."
+            }
+        },
+        {
+            "id": "unrest-cube",
+            "name": { "fr": "Cube de tension", "en": "Unrest cube" },
+            "asset": "icon-unrest",
+            "quantity": 40,
+            "description": {
+                "fr": "8 par couleur de guilde. Un cube sur le Tumultus dit quelle guilde a fâché la cité.",
+                "en": "8 per guild color. A cube on the Tumultus tells which guild angered the city."
+            }
+        },
+        {
+            "id": "machine-part",
+            "name": { "fr": "Pièce de la Grande Machine", "en": "Great Machine part" },
+            "asset": "machine-part",
+            "quantity": [
+                { "players": [2], "count": 8 },
+                { "players": [3], "count": 10 },
+                { "players": [4], "count": 12 },
+                { "players": [5], "count": 14 }
+            ],
+            "description": {
+                "fr": "Quand la dernière pièce de la réserve est posée, la Grande Machine est achevée.",
+                "en": "When the last part of the supply is placed, the Great Machine is complete."
+            }
+        },
+        {
+            "id": "action-card",
+            "name": { "fr": "Carte d’action", "en": "Action card" },
+            "description": {
+                "fr": "Une carte a un [type](@term:action-type), un [modificateur](@term:modifier), un nom, un effet et parfois un coût.",
+                "en": "A card has a [type](@term:action-type), a [modifier](@term:modifier), a name, an effect and sometimes a cost."
+            }
+        },
+        {
+            "id": "base-card",
+            "name": { "fr": "Carte de base", "en": "Basic card" },
+            "parent": "action-card",
+            "quantity": 25,
+            "description": {
+                "fr": "5 par guilde, une par type. Une carte achetée au marché remplace la carte de base de son type.",
+                "en": "5 per guild, one per type. A card bought at the market replaces the basic card of its type."
+            }
+        },
+        {
+            "id": "card-research-base",
+            "name": { "fr": "Laboratoire", "en": "Laboratory" },
+            "parent": "base-card",
+            "asset": "card-research-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Recherche](@term:research), modificateur 0.",
+                "en": "The basic [Research](@term:research) card, modifier 0."
+            }
+        },
+        {
+            "id": "card-trade-base",
+            "name": { "fr": "Comptoir", "en": "Trading Post" },
+            "parent": "base-card",
+            "asset": "card-trade-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Commerce](@term:trade), modificateur 0.",
+                "en": "The basic [Trade](@term:trade) card, modifier 0."
+            }
+        },
+        {
+            "id": "card-build-base",
+            "name": { "fr": "Atelier de montage", "en": "Assembly Shop" },
+            "parent": "base-card",
+            "asset": "card-build-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Construction](@term:build), modificateur 0.",
+                "en": "The basic [Construction](@term:build) card, modifier 0."
+            }
+        },
+        {
+            "id": "card-produce-base",
+            "name": { "fr": "Fonderie", "en": "Foundry" },
+            "parent": "base-card",
+            "asset": "card-produce-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Production](@term:produce), modificateur 0.",
+                "en": "The basic [Production](@term:produce) card, modifier 0."
+            }
+        },
+        {
+            "id": "card-recruit-base",
+            "name": { "fr": "Bureau d’embauche", "en": "Hiring Office" },
+            "parent": "base-card",
+            "asset": "card-recruit-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Recrutement](@term:recruit), modificateur 0.",
+                "en": "The basic [Recruitment](@term:recruit) card, modifier 0."
+            }
+        },
+        {
+            "id": "card-expedition-base",
+            "name": { "fr": "Hangar", "en": "Hangar" },
+            "parent": "base-card",
+            "asset": "card-expedition-base",
+            "quantity": 5,
+            "description": {
+                "fr": "La carte de base [Expédition](@term:expedition), modificateur 0.",
+                "en": "The basic [Expedition](@term:expedition) card, modifier 0."
+            },
+            "when": { "module": "airships" }
+        },
+        {
+            "id": "market-card",
+            "name": { "fr": "Carte du marché", "en": "Market card" },
+            "parent": "action-card",
+            "quantity": 30,
+            "description": {
+                "fr": "30 cartes plus fortes, à acheter avec le [Commerce](@term:trade). Cinq sont décrites ici.",
+                "en": "30 stronger cards, to buy with [Trade](@term:trade). Five of them are described here."
+            }
+        },
+        {
+            "id": "card-blast-furnace",
+            "name": { "fr": "Haut-fourneau", "en": "Blast Furnace" },
+            "parent": "market-card",
+            "asset": "card-blast-furnace",
+            "description": {
+                "fr": "Une carte [Production](@term:produce), modificateur +1, coût 4 pièces.",
+                "en": "A [Production](@term:produce) card, modifier +1, cost 4 coins."
+            }
+        },
+        {
+            "id": "card-guild-exchange",
+            "name": { "fr": "Bourse des guildes", "en": "Guild Exchange" },
+            "parent": "market-card",
+            "asset": "card-guild-exchange",
+            "description": {
+                "fr": "Une carte [Commerce](@term:trade), modificateur +1, coût 4 pièces.",
+                "en": "A [Trade](@term:trade) card, modifier +1, cost 4 coins."
+            }
+        },
+        {
+            "id": "card-cog-academy",
+            "name": { "fr": "Académie des rouages", "en": "Cog Academy" },
+            "parent": "market-card",
+            "asset": "card-cog-academy",
+            "description": {
+                "fr": "Une carte [Recherche](@term:research), modificateur +2, coût 5 pièces.",
+                "en": "A [Research](@term:research) card, modifier +2, cost 5 coins."
+            }
+        },
+        {
+            "id": "card-steam-crane",
+            "name": { "fr": "Grue à vapeur", "en": "Steam Crane" },
+            "parent": "market-card",
+            "asset": "card-steam-crane",
+            "description": {
+                "fr": "Une carte [Construction](@term:build), modificateur +1, coût 5 pièces.",
+                "en": "A [Construction](@term:build) card, modifier +1, cost 5 coins."
+            }
+        },
+        {
+            "id": "card-press-gang",
+            "name": { "fr": "Racoleurs", "en": "Press Gang" },
+            "parent": "market-card",
+            "asset": "card-press-gang",
+            "description": {
+                "fr": "Une carte [Recrutement](@term:recruit), modificateur +1, coût 3 pièces.",
+                "en": "A [Recruitment](@term:recruit) card, modifier +1, cost 3 coins."
+            }
+        },
+        {
+            "id": "spy-card",
+            "name": { "fr": "Carte Explorator", "en": "Explorator card" },
+            "parent": "action-card",
+            "quantity": 8,
+            "description": {
+                "fr": "Elle s’ajoute aux cartes de base, sur l’emplacement Explorator. Elle est déclenchée par un type, mais applique l’effet d’un autre type.",
+                "en": "It comes in addition to the basic cards, on the Explorator slot. It is triggered by one type, but applies the effect of another type."
+            }
+        },
+        {
+            "id": "card-smuggler",
+            "name": { "fr": "Contrebandier", "en": "Smuggler" },
+            "parent": "spy-card",
+            "asset": "card-smuggler",
+            "description": {
+                "fr": "Déclenchée par le [Commerce](@term:trade), effet de [Production](@term:produce). Modificateur −1, coût 3 pièces.",
+                "en": "Triggered by [Trade](@term:trade), [Production](@term:produce) effect. Modifier −1, cost 3 coins."
+            }
+        },
+        {
+            "id": "card-industrial-spy",
+            "name": { "fr": "Espion industriel", "en": "Industrial Spy" },
+            "parent": "spy-card",
+            "asset": "card-industrial-spy",
+            "description": {
+                "fr": "Déclenchée par la [Construction](@term:build), effet de [Recherche](@term:research). Modificateur 0, coût 4 pièces.",
+                "en": "Triggered by [Construction](@term:build), [Research](@term:research) effect. Modifier 0, cost 4 coins."
+            }
+        },
+        {
+            "id": "card-mad-inventor",
+            "name": { "fr": "L’Inventeur fou", "en": "The Mad Inventor" },
+            "parent": "spy-card",
+            "asset": "card-mad-inventor",
+            "quantity": 1,
+            "description": {
+                "fr": "Déclenchée par l’[Expédition](@term:expedition), effet de [Recherche](@term:research) doublé. Une fois par partie, il choisit la valeur du dé.",
+                "en": "Triggered by the [Expedition](@term:expedition), doubled [Research](@term:research) effect. Once per game, it chooses the value of the die."
+            },
+            "when": { "module": "mad-inventor" }
+        },
+        {
+            "id": "tech-tile",
+            "name": { "fr": "Tuile Technologie", "en": "Technology tile" },
+            "asset": "tech-tile",
+            "quantity": 39,
+            "description": {
+                "fr": "5 exemplaires de chaque technologie mineure et majeure. Les 4 technologies révolutionnaires sont uniques.",
+                "en": "5 copies of each minor and major technology. The 4 revolutionary technologies are unique."
+            }
+        },
+        {
+            "id": "tech-overtime",
+            "name": { "fr": "Heures supplémentaires", "en": "Overtime" },
+            "parent": "tech-tile",
+            "asset": "tech-overtime",
+            "description": {
+                "fr": "Mineure. Le vendredi, après le dernier type déclenché, ajoutez 1 [cube de tension](@comp:unrest-cube) pour résoudre aussi le type suivant de l’Ordo. Une fois par semaine.",
+                "en": "Minor. On Friday, after the last triggered type, add 1 [unrest cube](@comp:unrest-cube) to also resolve the next type of the Ordo. Once per week."
+            }
+        },
+        {
+            "id": "tech-dice-engineer",
+            "name": { "fr": "Ingénieur du hasard", "en": "Chance Engineer" },
+            "parent": "tech-tile",
+            "asset": "tech-dice-engineer",
+            "description": {
+                "fr": "Mineure. Une fois par partie, après le lancer du [dé de l’Horloge](@comp:clock-die), choisissez sa valeur.",
+                "en": "Minor. Once per game, after the roll of the [Clock die](@comp:clock-die), choose its value."
+            }
+        },
+        {
+            "id": "tech-canteen",
+            "name": { "fr": "Cantine populaire", "en": "People’s Canteen" },
+            "parent": "tech-tile",
+            "asset": "tech-canteen",
+            "description": {
+                "fr": "Mineure. Aux salaires, payez 1 [nourriture](@term:food) de moins. Quand vous la prenez, retirez 1 de vos cubes du Tumultus.",
+                "en": "Minor. For wages, pay 1 [food](@term:food) less. When you take it, remove 1 of your cubes from the Tumultus."
+            }
+        },
+        {
+            "id": "tech-steam-engine",
+            "name": { "fr": "Machine à vapeur", "en": "Steam Engine" },
+            "parent": "tech-tile",
+            "asset": "tech-steam-engine",
+            "description": {
+                "fr": "Majeure. Vos actions de [Production](@term:produce) donnent 1 ressource de plus.",
+                "en": "Major. Your [Production](@term:produce) actions give 1 more resource."
+            }
+        },
+        {
+            "id": "tech-telegraph",
+            "name": { "fr": "Télégraphe", "en": "Telegraph" },
+            "parent": "tech-tile",
+            "asset": "tech-telegraph",
+            "description": {
+                "fr": "Majeure. Vous gagnez les égalités de [priorité](@term:priority), avant le porteur du Sifflet.",
+                "en": "Major. You win ties in [priority](@term:priority), before the holder of the whistle."
+            }
+        },
+        {
+            "id": "tech-gas-lamps",
+            "name": { "fr": "Lanternes à gaz", "en": "Gas Lamps" },
+            "parent": "tech-tile",
+            "asset": "tech-gas-lamps",
+            "description": {
+                "fr": "Mineure. Au [Repos](@section:rest), vos ouvriers au dortoir rapportent 3 pièces au lieu de 2.",
+                "en": "Minor. At the [Rest](@section:rest), your workers in the dormitory earn 3 coins instead of 2."
+            }
+        },
+        {
+            "id": "tech-difference-engine",
+            "name": { "fr": "Machine à différences", "en": "Difference Engine" },
+            "parent": "tech-tile",
+            "asset": "tech-difference-engine",
+            "description": {
+                "fr": "Majeure. En fin de semaine, vos ouvriers encore sur une carte rapportent 2 [science](@term:science) au lieu de 1.",
+                "en": "Major. At the end of the week, your workers still on a card earn 2 [science](@term:science) instead of 1."
+            }
+        },
+        {
+            "id": "revolutionary-tech",
+            "name": { "fr": "Technologie révolutionnaire", "en": "Revolutionary technology" },
+            "parent": "tech-tile",
+            "asset": "tech-back",
+            "quantity": 4,
+            "description": {
+                "fr": "Elle coûte 10 [science](@term:science) et demande une technologie majeure reliée. 2 sur 4 sont en jeu, face cachée. Quand les deux sont prises, c’est la Révolution de l’Éther.",
+                "en": "It costs 10 [science](@term:science) and needs a linked major technology. 2 out of 4 are in play, face down. When both are taken, this is the Ether Revolution."
+            }
+        },
+        {
+            "id": "tech-ether-core",
+            "name": { "fr": "Cœur d’Éther", "en": "Ether Core" },
+            "parent": "revolutionary-tech",
+            "asset": "tech-ether-core",
+            "description": {
+                "fr": "Révolutionnaire. Chaque [construction](@term:build) sur la Grande Machine pose 2 pièces et rapporte 6 prestige.",
+                "en": "Revolutionary. Each [construction](@term:build) on the Great Machine places 2 parts and gives 6 prestige."
+            }
+        },
+        {
+            "id": "tech-clockwork-workers",
+            "name": { "fr": "Ouvriers mécaniques", "en": "Clockwork Workers" },
+            "parent": "revolutionary-tech",
+            "asset": "tech-clockwork-workers",
+            "description": {
+                "fr": "Révolutionnaire. Prenez 3 ouvriers de la réserve. Ils ne mangent pas : ne payez pas leur salaire.",
+                "en": "Revolutionary. Take 3 workers from the supply. They do not eat: do not pay their wages."
+            }
+        },
+        {
+            "id": "tech-orator",
+            "name": { "fr": "Grand Orateur", "en": "Great Orator" },
+            "parent": "revolutionary-tech",
+            "asset": "tech-orator",
+            "description": {
+                "fr": "Révolutionnaire. Retirez tous vos [cubes de tension](@comp:unrest-cube) du Tumultus. Ensuite, un ouvrier que vous ne nourrissez pas ne pose plus de cube.",
+                "en": "Revolutionary. Remove all your [unrest cubes](@comp:unrest-cube) from the Tumultus. After that, a worker you do not feed no longer adds a cube."
+            }
+        },
+        {
+            "id": "tech-oracle",
+            "name": { "fr": "Oracle mécanique", "en": "Mechanical Oracle" },
+            "parent": "revolutionary-tech",
+            "asset": "tech-oracle",
+            "description": {
+                "fr": "Révolutionnaire. Chaque lundi, choisissez la valeur du [dé de l’Horloge](@comp:clock-die) au lieu de le lancer.",
+                "en": "Revolutionary. Every Monday, choose the value of the [Clock die](@comp:clock-die) instead of rolling it."
+            }
+        },
+        {
+            "id": "automaton-card",
+            "name": { "fr": "Carte Automate", "en": "Automaton card" },
+            "quantity": 5,
+            "description": { "fr": "Une par type d’action.", "en": "One per action type." },
+            "when": { "module": "automaton" }
+        },
+        {
+            "id": "airship",
+            "name": { "fr": "Dirigeable", "en": "Airship" },
+            "asset": "airship",
+            "quantity": 10,
+            "description": { "fr": "2 par guilde.", "en": "2 per guild." },
+            "when": { "module": "airships" }
+        }
+    ],
+    "glossary": [
+        {
+            "id": "guild",
+            "name": { "fr": "Guilde", "en": "Guild" },
+            "definition": {
+                "fr": "Un joueur ou une joueuse, et son plateau.",
+                "en": "A player and their board."
+            }
+        },
+        {
+            "id": "week",
+            "name": { "fr": "Semaine", "en": "Week" },
+            "definition": {
+                "fr": "Un tour de jeu, en sept jours : une phase par jour, du lundi au dimanche.",
+                "en": "A game round, in seven days: one phase per day, from Monday to Sunday."
+            }
+        },
+        {
+            "id": "action-type",
+            "name": { "fr": "Type d’action", "en": "Action type" },
+            "definition": {
+                "fr": "Recherche, Commerce, Construction, Production ou Recrutement. Il est imprimé en haut à gauche de chaque carte.",
+                "en": "Research, Trade, Construction, Production or Recruitment. It is printed in the top left corner of each card."
+            }
+        },
+        {
+            "id": "research",
+            "name": { "fr": "Recherche", "en": "Research" },
+            "definition": {
+                "fr": "Le type d’action qui donne de la science et des technologies.",
+                "en": "The action type that gives science and technologies."
+            },
+            "asset": "icon-research"
+        },
+        {
+            "id": "trade",
+            "name": { "fr": "Commerce", "en": "Trade" },
+            "definition": {
+                "fr": "Le type d’action qui achète des cartes au marché.",
+                "en": "The action type that buys cards at the market."
+            },
+            "asset": "icon-trade"
+        },
+        {
+            "id": "build",
+            "name": { "fr": "Construction", "en": "Construction" },
+            "definition": {
+                "fr": "Le type d’action qui construit des ateliers et la Grande Machine.",
+                "en": "The action type that builds workshops and the Great Machine."
+            },
+            "asset": "icon-build"
+        },
+        {
+            "id": "produce",
+            "name": { "fr": "Production", "en": "Production" },
+            "definition": {
+                "fr": "Le type d’action qui donne de la nourriture, du charbon et du laiton.",
+                "en": "The action type that gives food, coal and brass."
+            },
+            "asset": "icon-produce"
+        },
+        {
+            "id": "recruit",
+            "name": { "fr": "Recrutement", "en": "Recruitment" },
+            "definition": {
+                "fr": "Le type d’action qui embauche des ouvriers à l’Officium.",
+                "en": "The action type that hires workers at the Officium."
+            },
+            "asset": "icon-recruit"
+        },
+        {
+            "id": "expedition",
+            "name": { "fr": "Expédition", "en": "Expedition" },
+            "definition": {
+                "fr": "Le type d’action de l’extension Dirigeables : il envoie des dirigeables aux docks.",
+                "en": "The action type of the Airships expansion: it sends airships to the docks."
+            },
+            "asset": "icon-expedition",
+            "when": { "module": "airships" }
+        },
+        {
+            "id": "modifier",
+            "name": { "fr": "Modificateur", "en": "Modifier" },
+            "definition": {
+                "fr": "Le nombre en haut à droite d’une carte. Il s’ajoute à la force du type et à votre priorité, seulement si la carte porte au moins 1 ouvrier. Il ne change pas l’effet.",
+                "en": "The number in the top right corner of a card. It adds to the strength of the type and to your priority, only if the card has at least 1 worker. It does not change the effect."
+            }
+        },
+        {
+            "id": "strength",
+            "name": { "fr": "Force d’un type", "en": "Strength of a type" },
+            "definition": {
+                "fr": "Le total des ouvriers de toutes les guildes sur les cartes de ce type, plus leurs modificateurs.",
+                "en": "The total of the workers of all guilds on the cards of this type, plus their modifiers."
+            }
+        },
+        {
+            "id": "triggered",
+            "name": { "fr": "Type déclenché", "en": "Triggered type" },
+            "definition": {
+                "fr": "Un type classé dans les premières cases de l’Ordo, autant que la valeur du dé. Seuls les types déclenchés sont résolus.",
+                "en": "A type ranked in the first spaces of the Ordo, as many as the value of the die. Only triggered types are resolved."
+            }
+        },
+        {
+            "id": "priority",
+            "name": { "fr": "Priorité", "en": "Priority" },
+            "definition": {
+                "fr": "Pour un même type, l’ordre des guildes : ouvriers sur la carte plus modificateur, du plus grand au plus petit.",
+                "en": "For one type, the order of the guilds: workers on the card plus modifier, from highest to lowest."
+            }
+        },
+        {
+            "id": "coin",
+            "name": { "fr": "Pièce", "en": "Coin" },
+            "definition": {
+                "fr": "L’argent de la cité. Il paie les cartes et les recrues.",
+                "en": "The money of the city. It pays for cards and recruits."
+            },
+            "asset": "icon-coin"
+        },
+        {
+            "id": "food",
+            "name": { "fr": "Nourriture", "en": "Food" },
+            "definition": {
+                "fr": "Le salaire des ouvriers, payé en fin de semaine.",
+                "en": "The wages of the workers, paid at the end of the week."
+            },
+            "asset": "icon-food"
+        },
+        {
+            "id": "coal",
+            "name": { "fr": "Charbon", "en": "Coal" },
+            "definition": { "fr": "Une ressource pour construire.", "en": "A resource to build." },
+            "asset": "icon-coal"
+        },
+        {
+            "id": "brass",
+            "name": { "fr": "Laiton", "en": "Brass" },
+            "definition": { "fr": "Une ressource pour construire.", "en": "A resource to build." },
+            "asset": "icon-brass"
+        },
+        {
+            "id": "science",
+            "name": { "fr": "Science", "en": "Science" },
+            "definition": {
+                "fr": "L’Éther, la ressource de la Recherche. Elle achète les technologies.",
+                "en": "Ether, the resource of Research. It buys technologies."
+            },
+            "asset": "icon-science"
+        },
+        {
+            "id": "unrest",
+            "name": { "fr": "Tension", "en": "Unrest" },
+            "definition": {
+                "fr": "La colère de la cité, comptée par les cubes sur le Tumultus. Au douzième cube, c’est l’Émeute.",
+                "en": "The anger of the city, counted by the cubes on the Tumultus. At the twelfth cube, the Riot starts."
+            },
+            "asset": "icon-unrest"
+        },
+        {
+            "id": "prestige",
+            "name": { "fr": "Prestige", "en": "Prestige" },
+            "definition": { "fr": "Les points de victoire.", "en": "The victory points." },
+            "asset": "icon-prestige"
+        }
+    ],
+    "sections": [
+        {
+            "id": "overview",
+            "type": "overview",
+            "title": { "fr": "But du jeu", "en": "Goal of the game" },
+            "scene": "city",
+            "steps": [
+                {
+                    "id": "welcome",
+                    "title": {
+                        "fr": "Bienvenue à Civitas Machinarum",
+                        "en": "Welcome to Civitas Machinarum"
+                    },
+                    "text": {
+                        "fr": "Vous dirigez une [guilde](@term:guild) de la cité-usine. Chaque [semaine](@term:week), vous programmez en secret le travail de vos [ouvriers](@comp:worker). Mais ce sont les choix de **toutes** les guildes qui décident quelles actions auront lieu.",
+                        "en": "You lead a [guild](@term:guild) of the factory city. Each [week](@term:week), you secretly program the work of your [workers](@comp:worker). But the choices of **all** the guilds decide which actions take place."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "tip",
+                            "text": {
+                                "fr": "Vous découvrez Ludex ? Voyez d’abord [ce que montre cette démo](@section:about).",
+                                "en": "New to Ludex? See [what this demo shows](@section:about) first."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "goal",
+                    "title": { "fr": "Le prestige", "en": "Prestige" },
+                    "text": {
+                        "fr": "La guilde qui a le plus de [prestige](@term:prestige) à la fin de la partie gagne. Il se lit sur la [piste de prestige](@zone:prestige-track).",
+                        "en": "The guild with the most [prestige](@term:prestige) at the end of the game wins. It is shown on the [prestige track](@zone:prestige-track)."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Le décompte final dépend de la façon dont la partie s’arrête. Voir [le décompte](@section:scoring).",
+                                "en": "The final scoring depends on how the game ends. See [scoring](@section:scoring)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "three-ends",
+                    "title": { "fr": "Trois fins possibles", "en": "Three possible endings" },
+                    "text": {
+                        "fr": "La partie s’arrête de l’une de ces trois façons :\n\n- la [Grande Machine](@zone:great-machine) est achevée ;\n- la [tension](@term:unrest) atteint la [case de l’Émeute](@zone:riot-space) ;\n- les deux [technologies révolutionnaires](@zone:revolutionary-techs) sont prises : c’est la Révolution de l’Éther.",
+                        "en": "The game ends in one of these three ways:\n\n- the [Great Machine](@zone:great-machine) is complete;\n- [unrest](@term:unrest) reaches the [Riot space](@zone:riot-space);\n- both [revolutionary technologies](@zone:revolutionary-techs) are taken: this is the Ether Revolution."
+                    }
+                },
+                {
+                    "id": "week-overview",
+                    "title": { "fr": "Une semaine", "en": "A week" },
+                    "text": {
+                        "fr": "Le dé de l’[Horloge](@zone:clock) dit combien de types d’action auront lieu. Du lundi au dimanche, les guildes programment, révèlent, se reposent, résolvent les actions, puis paient leurs ouvriers. [Voir la semaine](@section:gameplay).",
+                        "en": "The die of the [Clock](@zone:clock) tells how many action types take place. From Monday to Sunday, the guilds program, reveal, rest, resolve the actions, then pay their workers. [See the week](@section:gameplay)."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "components",
+            "type": "components",
+            "title": { "fr": "Matériel", "en": "Components" },
+            "scene": "city",
+            "children": [
+                {
+                    "id": "components-city",
+                    "title": { "fr": "Le plateau commun", "en": "The city board" },
+                    "scene": "city",
+                    "steps": [
+                        {
+                            "id": "city-clock",
+                            "title": { "fr": "L’Horloge", "en": "The Clock" },
+                            "text": {
+                                "fr": "L’[Horologium](@zone:clock) reçoit le [dé](@comp:clock-die) sur son [emplacement](@zone:die-space). Sous l’Horloge, l’[ordre de départage](@zone:tie-order) classe les types à égalité.",
+                                "en": "The [Horologium](@zone:clock) holds the [die](@comp:clock-die) on its [space](@zone:die-space). Under the Clock, the [tie order](@zone:tie-order) ranks types that are tied."
+                            }
+                        },
+                        {
+                            "id": "city-ordo",
+                            "title": { "fr": "L’Ordo", "en": "The Ordo" },
+                            "text": {
+                                "fr": "L’[Ordo](@zone:order-track) classe les types d’action de la semaine, du plus fort au plus faible.",
+                                "en": "The [Ordo](@zone:order-track) ranks the action types of the week, from strongest to weakest."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "La [case VI](@zone:order-slot-6) sert au sixième type.",
+                                        "en": "The [space VI](@zone:order-slot-6) is for the sixth type."
+                                    },
+                                    "when": { "module": "airships" }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "city-market",
+                            "title": { "fr": "Le marché", "en": "The market" },
+                            "text": {
+                                "fr": "Le [Mercatus](@zone:market) montre les cartes à vendre. La [pioche](@zone:market-deck) le complète.",
+                                "en": "The [Mercatus](@zone:market) shows the cards for sale. The [deck](@zone:market-deck) refills it."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Une [cinquième case](@zone:market-extra) est ouverte.",
+                                        "en": "A [fifth space](@zone:market-extra) is open."
+                                    },
+                                    "when": {
+                                        "any": [{ "players": [5] }, { "module": "airships" }]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "city-tree",
+                            "title": { "fr": "L’arbre technologique", "en": "The technology tree" },
+                            "text": {
+                                "fr": "L’Arbor scientiae a trois étages : 4 [technologies mineures](@zone:minor-techs), 3 [majeures](@zone:major-techs) et, au sommet, 2 [technologies révolutionnaires](@zone:revolutionary-techs), face cachée. Chaque technologie est reliée aux deux de l’étage du dessous.",
+                                "en": "The Arbor scientiae has three levels: 4 [minor technologies](@zone:minor-techs), 3 [major ones](@zone:major-techs) and, at the top, 2 [revolutionary technologies](@zone:revolutionary-techs), face down. Each technology is linked to the two of the level below."
+                            }
+                        },
+                        {
+                            "id": "city-machine",
+                            "title": { "fr": "La Grande Machine", "en": "The Great Machine" },
+                            "text": {
+                                "fr": "Les guildes construisent ensemble la [Machina magna](@zone:great-machine), pièce par pièce.",
+                                "en": "The guilds build the [Machina magna](@zone:great-machine) together, part by part."
+                            }
+                        },
+                        {
+                            "id": "city-unrest",
+                            "title": { "fr": "Le Tumultus", "en": "The Tumultus" },
+                            "text": {
+                                "fr": "Le [Tumultus](@zone:unrest-track) compte la [tension](@term:unrest). Un cube sur la [case 12](@zone:riot-space) déclenche l’Émeute.",
+                                "en": "The [Tumultus](@zone:unrest-track) counts [unrest](@term:unrest). A cube on [space 12](@zone:riot-space) starts the Riot."
+                            }
+                        },
+                        {
+                            "id": "city-hall",
+                            "title": { "fr": "L’Officium", "en": "The Officium" },
+                            "text": {
+                                "fr": "L’[Officium](@zone:hiring-hall) garde les ouvriers à embaucher.",
+                                "en": "The [Officium](@zone:hiring-hall) keeps the workers for hire."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Le [Portus aerius](@zone:docks) accueille les dirigeables.",
+                                        "en": "The [Portus aerius](@zone:docks) receives the airships."
+                                    },
+                                    "when": { "module": "airships" }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "components-guild",
+                    "title": { "fr": "Le plateau de guilde", "en": "The guild board" },
+                    "scene": "guild",
+                    "steps": [
+                        {
+                            "id": "guild-program",
+                            "title": { "fr": "Le programme", "en": "The program" },
+                            "text": {
+                                "fr": "Vos cartes d’action se posent sur les [emplacements de programmation](@zone:program-slots), une par type. Une [carte Explorator](@comp:spy-card) va sur l’[emplacement Explorator](@zone:spy-slot).",
+                                "en": "Your action cards go on the [program slots](@zone:program-slots), one per type. An [Explorator card](@comp:spy-card) goes on the [Explorator slot](@zone:spy-slot)."
+                            }
+                        },
+                        {
+                            "id": "guild-dormitory",
+                            "title": { "fr": "Le dortoir", "en": "The dormitory" },
+                            "text": {
+                                "fr": "Les ouvriers qui ne travaillent pas dorment au [Dormitorium](@zone:dormitory).",
+                                "en": "Workers who do not work sleep in the [Dormitorium](@zone:dormitory)."
+                            }
+                        },
+                        {
+                            "id": "guild-warehouse",
+                            "title": { "fr": "L’entrepôt", "en": "The warehouse" },
+                            "text": {
+                                "fr": "L’[Horreum](@zone:warehouse) a une piste par ressource : [pièces](@term:coin), [nourriture](@term:food), [charbon](@term:coal), [laiton](@term:brass) et [science](@term:science).",
+                                "en": "The [Horreum](@zone:warehouse) has one track per resource: [coins](@term:coin), [food](@term:food), [coal](@term:coal), [brass](@term:brass) and [science](@term:science)."
+                            }
+                        },
+                        {
+                            "id": "guild-workshops",
+                            "title": {
+                                "fr": "Ateliers et technologies",
+                                "en": "Workshops and technologies"
+                            },
+                            "text": {
+                                "fr": "Vos ateliers se construisent dans les [Officinae](@zone:workshops). Vos technologies se rangent dans les [Diplomata](@zone:patents).",
+                                "en": "Your workshops are built in the [Officinae](@zone:workshops). Your technologies go in the [Diplomata](@zone:patents)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "components-card",
+                    "title": { "fr": "Lire une carte d’action", "en": "Reading an action card" },
+                    "scene": "card",
+                    "steps": [
+                        {
+                            "id": "card-anatomy-type",
+                            "title": { "fr": "Le type", "en": "The type" },
+                            "text": {
+                                "fr": "En haut à gauche, le [type d’action](@zone:card-type) : il dit quand la carte est déclenchée. Ici, la [Production](@term:produce).",
+                                "en": "In the top left corner, the [action type](@zone:card-type): it tells when the card is triggered. Here, [Production](@term:produce)."
+                            }
+                        },
+                        {
+                            "id": "card-anatomy-modifier",
+                            "title": { "fr": "Le modificateur", "en": "The modifier" },
+                            "text": {
+                                "fr": "En haut à droite, le [modificateur](@zone:card-modifier). Il s’ajoute à la [force](@term:strength) du type et à votre [priorité](@term:priority).",
+                                "en": "In the top right corner, the [modifier](@zone:card-modifier). It adds to the [strength](@term:strength) of the type and to your [priority](@term:priority)."
+                            }
+                        },
+                        {
+                            "id": "card-anatomy-effect",
+                            "title": { "fr": "Le nom et l’effet", "en": "The name and the effect" },
+                            "text": {
+                                "fr": "Sous le [nom](@zone:card-name), l’[effet](@zone:card-effect) dit ce que fait la carte quand son type est résolu.",
+                                "en": "Under the [name](@zone:card-name), the [effect](@zone:card-effect) tells what the card does when its type is resolved."
+                            }
+                        },
+                        {
+                            "id": "card-anatomy-cost",
+                            "title": {
+                                "fr": "Le coût et la famille",
+                                "en": "The cost and the family"
+                            },
+                            "text": {
+                                "fr": "En bas, le [coût](@zone:card-cost) en pièces, puis la [famille](@zone:card-kind) : BASIS pour une [carte de base](@comp:base-card), MERCATUS pour une [carte du marché](@comp:market-card), EXPLORATOR pour une [carte Explorator](@comp:spy-card).",
+                                "en": "At the bottom, the [cost](@zone:card-cost) in coins, then the [family](@zone:card-kind): BASIS for a [basic card](@comp:base-card), MERCATUS for a [market card](@comp:market-card), EXPLORATOR for an [Explorator card](@comp:spy-card)."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "setup",
+            "type": "setup",
+            "title": { "fr": "Mise en place", "en": "Setup" },
+            "scene": "table",
+            "steps": [
+                {
+                    "id": "setup-city",
+                    "title": { "fr": "Le plateau commun", "en": "The city board" },
+                    "text": {
+                        "fr": "Posez le [plateau commun](@zone:city-board) au centre de la table.",
+                        "en": "Put the [city board](@zone:city-board) in the middle of the table."
+                    }
+                },
+                {
+                    "id": "setup-guilds",
+                    "title": { "fr": "Les guildes", "en": "The guilds" },
+                    "text": {
+                        "fr": "Chaque joueur ou joueuse choisit une [guilde](@term:guild) et pose son [plateau de guilde](@comp:guild-board) devant sa place.",
+                        "en": "Each player chooses a [guild](@term:guild) and puts its [guild board](@comp:guild-board) in front of their seat."
+                    },
+                    "focus": [
+                        "zone:seat-1",
+                        "zone:seat-2",
+                        "zone:seat-3",
+                        "zone:seat-4",
+                        "zone:seat-5"
+                    ],
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Remettez les plateaux inutilisés dans la [boîte](@zone:game-box).",
+                                "en": "Put the unused boards back in the [box](@zone:game-box)."
+                            },
+                            "when": { "not": { "players": [5] } }
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-screen",
+                    "title": { "fr": "Paravent et cartes de base", "en": "Screen and basic cards" },
+                    "text": {
+                        "fr": "Chaque guilde prend un [paravent](@zone:screen) et ses 5 [cartes de base](@comp:base-card), une par type d’action.",
+                        "en": "Each guild takes a [screen](@zone:screen) and its 5 [basic cards](@comp:base-card), one per action type."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Chaque guilde prend aussi la carte de base [Hangar](@comp:card-expedition-base) et 2 [dirigeables](@comp:airship).",
+                                "en": "Each guild also takes the [Hangar](@comp:card-expedition-base) basic card and 2 [airships](@comp:airship)."
+                            },
+                            "when": { "module": "airships" }
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-workers",
+                    "title": { "fr": "Les ouvriers", "en": "The workers" },
+                    "text": {
+                        "fr": "Chaque guilde pose 4 [ouvriers](@comp:worker) dans son [Dormitorium](@zone:dormitory).",
+                        "en": "Each guild puts 4 [workers](@comp:worker) in its [Dormitorium](@zone:dormitory)."
+                    },
+                    "scene": "guild"
+                },
+                {
+                    "id": "setup-resources",
+                    "title": { "fr": "Les ressources de départ", "en": "Starting resources" },
+                    "text": {
+                        "fr": "Placez vos [marqueurs de ressource](@comp:resource-marker) dans l’[Horreum](@zone:warehouse) : 3 [pièces](@term:coin), 2 [nourriture](@term:food), 1 [charbon](@term:coal), 1 [laiton](@term:brass) et 0 [science](@term:science).",
+                        "en": "Put your [resource markers](@comp:resource-marker) in the [Horreum](@zone:warehouse): 3 [coins](@term:coin), 2 [food](@term:food), 1 [coal](@term:coal), 1 [brass](@term:brass) and 0 [science](@term:science)."
+                    },
+                    "scene": "guild",
+                    "blocks": [
+                        {
+                            "kind": "exception",
+                            "text": {
+                                "fr": "La guilde à droite du porteur du [Sifflet](@comp:whistle) commence avec 1 pièce de plus.",
+                                "en": "The guild on the right of the holder of the [whistle](@comp:whistle) starts with 1 more coin."
+                            },
+                            "when": { "players": [4, 5] }
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-supply",
+                    "title": { "fr": "La réserve", "en": "The supply" },
+                    "text": {
+                        "fr": "Formez la [réserve générale](@zone:supply) : les ouvriers, les [cubes de tension](@comp:unrest-cube) et les [pièces de la Grande Machine](@comp:machine-part).",
+                        "en": "Make the [general supply](@zone:supply): the workers, the [unrest cubes](@comp:unrest-cube) and the [Great Machine parts](@comp:machine-part)."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Prenez 8 pièces de la Grande Machine.",
+                                "en": "Take 8 Great Machine parts."
+                            },
+                            "when": { "players": [2] }
+                        },
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Prenez 10 pièces de la Grande Machine.",
+                                "en": "Take 10 Great Machine parts."
+                            },
+                            "when": { "players": [3] }
+                        },
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Prenez 12 pièces de la Grande Machine.",
+                                "en": "Take 12 Great Machine parts."
+                            },
+                            "when": { "players": [4] }
+                        },
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Prenez 14 pièces de la Grande Machine.",
+                                "en": "Take 14 Great Machine parts."
+                            },
+                            "when": { "players": [5] }
+                        },
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Remettez les autres pièces dans la [boîte](@zone:game-box).",
+                                "en": "Put the other parts back in the [box](@zone:game-box)."
+                            },
+                            "when": { "not": { "players": [5] } }
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-market",
+                    "title": { "fr": "Le marché", "en": "The market" },
+                    "text": {
+                        "fr": "Mélangez les [cartes du marché](@comp:market-card) et formez la [pioche](@zone:market-deck). Révélez 4 cartes sur le [Mercatus](@zone:market).",
+                        "en": "Shuffle the [market cards](@comp:market-card) to make the [deck](@zone:market-deck). Reveal 4 cards on the [Mercatus](@zone:market)."
+                    },
+                    "scene": "city",
+                    "blocks": [
+                        {
+                            "text": {
+                                "fr": "Révélez aussi une carte sur la [cinquième case](@zone:market-extra).",
+                                "en": "Also reveal a card on the [fifth space](@zone:market-extra)."
+                            },
+                            "when": { "any": [{ "players": [5] }, { "module": "airships" }] }
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-techs",
+                    "title": { "fr": "Les technologies", "en": "The technologies" },
+                    "text": {
+                        "fr": "Empilez les [tuiles Technologie](@comp:tech-tile) sur les [mineures](@zone:minor-techs) et les [majeures](@zone:major-techs) de l’arbre. Mélangez les 4 [technologies révolutionnaires](@comp:revolutionary-tech) et posez-en 2 au hasard, face cachée, au [sommet](@zone:revolutionary-techs). Remettez les autres dans la boîte sans les regarder.",
+                        "en": "Stack the [technology tiles](@comp:tech-tile) on the [minor](@zone:minor-techs) and [major](@zone:major-techs) spaces of the tree. Shuffle the 4 [revolutionary technologies](@comp:revolutionary-tech) and put 2 of them at random, face down, at the [top](@zone:revolutionary-techs). Put the others back in the box without looking at them."
+                    },
+                    "scene": "city"
+                },
+                {
+                    "id": "setup-hall",
+                    "title": { "fr": "L’Officium", "en": "The Officium" },
+                    "text": {
+                        "fr": "Posez dans l’[Officium](@zone:hiring-hall) autant d’ouvriers que de guildes, plus 1.",
+                        "en": "Put in the [Officium](@zone:hiring-hall) as many workers as there are guilds, plus 1."
+                    },
+                    "scene": "city"
+                },
+                {
+                    "id": "setup-markers",
+                    "title": { "fr": "Les marqueurs", "en": "The markers" },
+                    "text": {
+                        "fr": "Posez les [marqueurs de prestige](@comp:prestige-marker) sur la case 0 de la [piste de prestige](@zone:prestige-track). Gardez les [marqueurs de type](@comp:type-marker) près de l’[Ordo](@zone:order-track).",
+                        "en": "Put the [prestige markers](@comp:prestige-marker) on space 0 of the [prestige track](@zone:prestige-track). Keep the [type markers](@comp:type-marker) near the [Ordo](@zone:order-track)."
+                    },
+                    "scene": "city"
+                },
+                {
+                    "id": "setup-whistle",
+                    "title": { "fr": "Le Sifflet", "en": "The whistle" },
+                    "text": {
+                        "fr": "La personne la plus jeune prend le [Sifflet du contremaître](@comp:whistle).",
+                        "en": "The youngest player takes the [foreman’s whistle](@comp:whistle)."
+                    },
+                    "focus": ["zone:seat-1"]
+                },
+                {
+                    "id": "setup-automaton",
+                    "title": { "fr": "L’automate", "en": "The automaton" },
+                    "text": {
+                        "fr": "Mélangez les 5 [cartes Automate](@comp:automaton-card) et posez-les à la [place de l’automate](@zone:automaton-seat), avec 9 ouvriers de la réserve.",
+                        "en": "Shuffle the 5 [automaton cards](@comp:automaton-card) and put them at the [automaton seat](@zone:automaton-seat), with 9 workers from the supply."
+                    },
+                    "when": { "all": [{ "module": "automaton" }, { "players": [2] }] }
+                }
+            ]
+        },
+        {
+            "id": "gameplay",
+            "type": "gameplay",
+            "title": { "fr": "La semaine", "en": "The week" },
+            "intro": {
+                "fr": "Une partie se joue en [semaines](@term:week). Chaque jour de la semaine a sa phase, du lundi au dimanche.",
+                "en": "A game is played in [weeks](@term:week). Each day of the week has its phase, from Monday to Sunday."
+            },
+            "scene": "city",
+            "flow": "loop",
+            "repeat": {
+                "fr": "Jusqu’à ce qu’une des trois fins soit déclenchée",
+                "en": "Until one of the three endings is triggered"
+            },
+            "children": [
+                {
+                    "id": "preparation",
+                    "title": { "fr": "Lundi : préparation", "en": "Monday: preparation" },
+                    "steps": [
+                        {
+                            "id": "prep-die",
+                            "title": { "fr": "Lancer le dé", "en": "Roll the die" },
+                            "text": {
+                                "fr": "Lancez le [dé de l’Horloge](@comp:clock-die) et posez-le sur son [emplacement](@zone:die-space). Sa valeur est le nombre de types d’action [déclenchés](@term:triggered) cette semaine.",
+                                "en": "Roll the [Clock die](@comp:clock-die) and put it on its [space](@zone:die-space). Its value is the number of action types [triggered](@term:triggered) this week."
+                            },
+                            "when": { "not": { "module": "fixed-clock" } },
+                            "blocks": [
+                                {
+                                    "kind": "tip",
+                                    "text": {
+                                        "fr": "Le dé est lancé avant la programmation : vous savez combien de types auront lieu, mais pas lesquels.",
+                                        "en": "The die is rolled before programming: you know how many types will take place, but not which ones."
+                                    }
+                                },
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Une guilde qui a l’[Ingénieur du hasard](@comp:tech-dice-engineer) peut, une fois par partie, choisir la valeur du dé.",
+                                        "en": "A guild with the [Chance Engineer](@comp:tech-dice-engineer) can, once per game, choose the value of the die."
+                                    }
+                                },
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "L’[Inventeur fou](@comp:card-mad-inventor) a le même pouvoir, une fois par partie.",
+                                        "en": "The [Mad Inventor](@comp:card-mad-inventor) has the same power, once per game."
+                                    },
+                                    "when": { "module": "mad-inventor" }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "prep-fixed",
+                            "title": { "fr": "Régler l’Horloge", "en": "Set the Clock" },
+                            "text": {
+                                "fr": "Ne lancez pas le dé : posez-le sur son [emplacement](@zone:die-space), face 3 visible. Chaque semaine, 3 types d’action sont [déclenchés](@term:triggered).",
+                                "en": "Do not roll the die: put it on its [space](@zone:die-space), with the 3 face up. Each week, 3 action types are [triggered](@term:triggered)."
+                            },
+                            "when": { "module": "fixed-clock" }
+                        },
+                        {
+                            "id": "prep-hall",
+                            "title": { "fr": "Remplir l’Officium", "en": "Fill the Officium" },
+                            "text": {
+                                "fr": "Complétez l’[Officium](@zone:hiring-hall) avec des ouvriers de la réserve : autant que de guildes, plus 1.",
+                                "en": "Fill the [Officium](@zone:hiring-hall) with workers from the supply: as many as there are guilds, plus 1."
+                            }
+                        },
+                        {
+                            "id": "prep-automaton",
+                            "title": { "fr": "La carte de l’automate", "en": "The automaton card" },
+                            "text": {
+                                "fr": "Révélez la première [carte Automate](@comp:automaton-card) à la [place de l’automate](@zone:automaton-seat). Quand les 5 cartes sont révélées, mélangez-les.",
+                                "en": "Reveal the top [automaton card](@comp:automaton-card) at the [automaton seat](@zone:automaton-seat). When the 5 cards are revealed, shuffle them."
+                            },
+                            "scene": "table",
+                            "when": { "module": "automaton" }
+                        }
+                    ]
+                },
+                {
+                    "id": "programming",
+                    "title": { "fr": "Mardi : programmation", "en": "Tuesday: programming" },
+                    "intro": {
+                        "fr": "Toutes les guildes programment en même temps, derrière leur [paravent](@comp:screen).",
+                        "en": "All guilds program at the same time, behind their [screen](@comp:screen)."
+                    },
+                    "scene": "guild",
+                    "flow": "simultaneous",
+                    "children": [
+                        {
+                            "id": "programming-workers",
+                            "title": { "fr": "Les ouvriers", "en": "The workers" },
+                            "steps": [
+                                {
+                                    "id": "prog-assign",
+                                    "title": {
+                                        "fr": "Placer les ouvriers",
+                                        "en": "Place the workers"
+                                    },
+                                    "text": {
+                                        "fr": "Prenez des ouvriers dans votre [Dormitorium](@zone:dormitory) et posez-les sur vos [cartes d’action](@zone:program-slots). Vous choisissez combien sur chaque carte, 0 compris.",
+                                        "en": "Take workers from your [Dormitorium](@zone:dormitory) and put them on your [action cards](@zone:program-slots). You choose how many on each card, 0 included."
+                                    },
+                                    "blocks": [
+                                        {
+                                            "kind": "note",
+                                            "text": {
+                                                "fr": "Un ouvrier laissé au dortoir n’est pas perdu : il rapporte 2 pièces au [Repos](@section:rest).",
+                                                "en": "A worker left in the dormitory is not wasted: it earns 2 coins at the [Rest](@section:rest)."
+                                            }
+                                        },
+                                        {
+                                            "kind": "tip",
+                                            "text": {
+                                                "fr": "Beaucoup d’ouvriers sur un type le font monter dans l’Ordo. Mais un type déclenché l’est pour tout le monde : vos adversaires en profitent aussi.",
+                                                "en": "Many workers on a type push it up the Ordo. But a triggered type is triggered for everyone: your opponents benefit too."
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "id": "programming-explorator",
+                            "title": { "fr": "La carte Explorator", "en": "The Explorator card" },
+                            "steps": [
+                                {
+                                    "id": "prog-spy",
+                                    "title": {
+                                        "fr": "La carte Explorator",
+                                        "en": "The Explorator card"
+                                    },
+                                    "text": {
+                                        "fr": "Si vous avez une [carte Explorator](@comp:spy-card), elle est sur l’[emplacement Explorator](@zone:spy-slot). Elle reçoit des ouvriers comme les autres cartes.",
+                                        "en": "If you have an [Explorator card](@comp:spy-card), it is on the [Explorator slot](@zone:spy-slot). It gets workers like the other cards."
+                                    },
+                                    "blocks": [
+                                        {
+                                            "kind": "exception",
+                                            "text": {
+                                                "fr": "Elle compte pour la [force](@term:strength) du type qui la déclenche, pas du type de son effet.",
+                                                "en": "It counts for the [strength](@term:strength) of the type that triggers it, not of the type of its effect."
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "revelation",
+                    "title": { "fr": "Mercredi : révélation", "en": "Wednesday: reveal" },
+                    "steps": [
+                        {
+                            "id": "rev-lift",
+                            "title": { "fr": "Lever les paravents", "en": "Lift the screens" },
+                            "text": {
+                                "fr": "Toutes les guildes lèvent leur paravent en même temps. Les [programmes](@zone:program-slots) sont visibles de tous.",
+                                "en": "All guilds lift their screen at the same time. The [programs](@zone:program-slots) are visible to all."
+                            },
+                            "scene": "guild"
+                        },
+                        {
+                            "id": "rev-automaton",
+                            "title": { "fr": "L’automate", "en": "The automaton" },
+                            "text": {
+                                "fr": "L’automate pose 3 ouvriers sur le type de sa carte révélée, à sa [place](@zone:automaton-seat).",
+                                "en": "The automaton puts 3 workers on the type of its revealed card, at its [seat](@zone:automaton-seat)."
+                            },
+                            "scene": "table",
+                            "when": { "module": "automaton" },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "L’automate ne résout jamais d’action : il ne fait que pousser un type.",
+                                        "en": "The automaton never resolves an action: it only pushes a type."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "rev-strength",
+                            "title": {
+                                "fr": "La force des types",
+                                "en": "The strength of the types"
+                            },
+                            "text": {
+                                "fr": "Calculez la [force](@term:strength) de chaque type : les ouvriers de toutes les guildes sur les cartes de ce type, plus leurs [modificateurs](@term:modifier).",
+                                "en": "Work out the [strength](@term:strength) of each type: the workers of all guilds on the cards of this type, plus their [modifiers](@term:modifier)."
+                            },
+                            "focus": ["zone:order-track"],
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Le modificateur d’une carte sans ouvrier ne compte pas.",
+                                        "en": "The modifier of a card without workers does not count."
+                                    }
+                                },
+                                {
+                                    "text": {
+                                        "fr": "[Voir l’exemple](@step:ex-strength).",
+                                        "en": "[See the example](@step:ex-strength)."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "rev-order",
+                            "title": { "fr": "Classer les types", "en": "Rank the types" },
+                            "text": {
+                                "fr": "Posez les [marqueurs de type](@comp:type-marker) sur l’[Ordo](@zone:order-track), du type le plus fort au plus faible.",
+                                "en": "Put the [type markers](@comp:type-marker) on the [Ordo](@zone:order-track), from the strongest type to the weakest."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Égalité : le type qui a le plus grand modificateur passe devant. Si l’égalité reste, suivez l’[ordre de départage](@zone:tie-order) imprimé sous l’Horloge.",
+                                        "en": "Tie: the type with the highest modifier goes first. If the tie remains, follow the [tie order](@zone:tie-order) printed under the Clock."
+                                    }
+                                },
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Le sixième type occupe la [case VI](@zone:order-slot-6).",
+                                        "en": "The sixth type takes [space VI](@zone:order-slot-6)."
+                                    },
+                                    "when": { "module": "airships" }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "rev-trigger",
+                            "title": { "fr": "Les types déclenchés", "en": "The triggered types" },
+                            "text": {
+                                "fr": "Les types des premières cases de l’Ordo, autant que la valeur du [dé](@zone:die-space), sont [déclenchés](@term:triggered). Les autres ne sont pas résolus cette semaine. [Voir l’exemple](@step:ex-order).",
+                                "en": "The types on the first spaces of the Ordo, as many as the value of the [die](@zone:die-space), are [triggered](@term:triggered). The others are not resolved this week. [See the example](@step:ex-order)."
+                            },
+                            "focus": ["zone:order-track"]
+                        }
+                    ]
+                },
+                {
+                    "id": "rest",
+                    "title": { "fr": "Jeudi : repos", "en": "Thursday: rest" },
+                    "scene": "guild",
+                    "steps": [
+                        {
+                            "id": "rest-withdraw",
+                            "title": { "fr": "Retirer des ouvriers", "en": "Withdraw workers" },
+                            "text": {
+                                "fr": "Chaque guilde peut retirer des ouvriers de ses [cartes](@zone:program-slots) et les remettre dans son [Dormitorium](@zone:dormitory).",
+                                "en": "Each guild can take workers off its [cards](@zone:program-slots) and put them back in its [Dormitorium](@zone:dormitory)."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Retirer des ouvriers ne change pas l’Ordo : le classement est fixé à la Révélation.",
+                                        "en": "Withdrawing workers does not change the Ordo: the ranking is set at the Reveal."
+                                    }
+                                },
+                                {
+                                    "kind": "tip",
+                                    "text": {
+                                        "fr": "Un ouvrier sur un type non déclenché ne fera sans doute rien cette semaine. Retiré, il rapporte 2 pièces tout de suite. Laissé, il agira si une guilde fait des [heures supplémentaires](@comp:tech-overtime) sur son type, et sinon il rapporte 1 [science](@term:science) [dimanche](@step:end-return).",
+                                        "en": "A worker on a type that is not triggered will probably do nothing this week. Withdrawn, it earns 2 coins at once. Left, it acts if a guild works [overtime](@comp:tech-overtime) on its type, and otherwise it earns 1 [science](@term:science) on [Sunday](@step:end-return)."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "rest-pay",
+                            "title": { "fr": "Le salaire du repos", "en": "Rest pay" },
+                            "text": {
+                                "fr": "Chaque guilde gagne 2 [pièces](@term:coin) par ouvrier dans son [Dormitorium](@zone:dormitory), plus 1 par atelier dans ses [Officinae](@zone:workshops).",
+                                "en": "Each guild gains 2 [coins](@term:coin) per worker in its [Dormitorium](@zone:dormitory), plus 1 per workshop in its [Officinae](@zone:workshops)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "resolution",
+                    "title": { "fr": "Vendredi : résolution", "en": "Friday: resolution" },
+                    "scene": "city",
+                    "flow": "loop",
+                    "repeat": {
+                        "fr": "Une fois par type déclenché, dans l’ordre de l’Ordo",
+                        "en": "Once per triggered type, in the order of the Ordo"
+                    },
+                    "steps": [
+                        {
+                            "id": "res-next",
+                            "title": { "fr": "Le type suivant", "en": "The next type" },
+                            "text": {
+                                "fr": "Prenez le premier type [déclenché](@term:triggered) de l’[Ordo](@zone:order-track) qui n’est pas encore résolu.",
+                                "en": "Take the first [triggered](@term:triggered) type of the [Ordo](@zone:order-track) that is not resolved yet."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Quand tous les types déclenchés sont résolus, une guilde qui a les [Heures supplémentaires](@comp:tech-overtime) peut poser 1 de ses cubes sur le [Tumultus](@zone:unrest-track). Le type suivant de l’Ordo est alors résolu aussi, pour toutes les guildes. [Voir l’exemple](@step:ex-overtime).",
+                                        "en": "When all the triggered types are resolved, a guild with [Overtime](@comp:tech-overtime) can put 1 of its cubes on the [Tumultus](@zone:unrest-track). The next type of the Ordo is then resolved too, for all guilds. [See the example](@step:ex-overtime)."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "res-act",
+                            "title": { "fr": "Agir", "en": "Act" },
+                            "text": {
+                                "fr": "Chaque guilde qui a des ouvriers sur une carte de ce type applique l’effet de la carte. [Voir les actions](@section:actions).",
+                                "en": "Each guild that has workers on a card of this type applies the effect of the card. [See the actions](@section:actions)."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "Les guildes jouent en même temps. Quand l’ordre compte (une carte du marché, une pièce de la Grande Machine, un ouvrier de l’Officium), la guilde qui a la plus grande [priorité](@term:priority) joue d’abord.",
+                                        "en": "The guilds play at the same time. When the order matters (a market card, a Great Machine part, a worker of the Officium), the guild with the highest [priority](@term:priority) goes first."
+                                    }
+                                },
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Égalité de priorité : le porteur du [Sifflet](@comp:whistle) passe devant, puis la guilde à sa gauche, et ainsi de suite.",
+                                        "en": "Tie in priority: the holder of the [whistle](@comp:whistle) goes first, then the guild on their left, and so on."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "res-return",
+                            "title": { "fr": "Retour au dortoir", "en": "Back to the dormitory" },
+                            "text": {
+                                "fr": "Les ouvriers qui ont agi retournent au [Dormitorium](@zone:dormitory), sans rien gagner.",
+                                "en": "The workers who acted go back to the [Dormitorium](@zone:dormitory), without earning anything."
+                            },
+                            "scene": "guild"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "id": "actions",
+                            "title": { "fr": "Les actions", "en": "The actions" },
+                            "intro": {
+                                "fr": "Vous ne choisissez pas l’action : c’est le type résolu qui la donne, puis la carte de ce type. Voici les effets des [cartes de base](@comp:base-card).",
+                                "en": "You do not choose the action: the resolved type gives it, then your card of that type. Here are the effects of the [basic cards](@comp:base-card)."
+                            },
+                            "flow": "branch",
+                            "children": [
+                                {
+                                    "id": "action-research",
+                                    "title": { "fr": "Recherche", "en": "Research" },
+                                    "scene": "city",
+                                    "steps": [
+                                        {
+                                            "id": "research-gain",
+                                            "title": {
+                                                "fr": "Gagner de la science",
+                                                "en": "Gain science"
+                                            },
+                                            "text": {
+                                                "fr": "Gagnez 1 [science](@term:science) par ouvrier. Avancez votre marqueur dans l’[Horreum](@zone:warehouse).",
+                                                "en": "Gain 1 [science](@term:science) per worker. Move your marker up in the [Horreum](@zone:warehouse)."
+                                            },
+                                            "scene": "guild"
+                                        },
+                                        {
+                                            "id": "research-buy",
+                                            "title": {
+                                                "fr": "Acheter des technologies",
+                                                "en": "Buy technologies"
+                                            },
+                                            "text": {
+                                                "fr": "Dépensez votre science : une [technologie mineure](@zone:minor-techs) coûte 3 science et rapporte 1 prestige ; une [technologie majeure](@zone:major-techs) coûte 6 science et rapporte 3 prestige ; une [technologie révolutionnaire](@zone:revolutionary-techs) coûte 10 science.",
+                                                "en": "Spend your science: a [minor technology](@zone:minor-techs) costs 3 science and gives 1 prestige; a [major technology](@zone:major-techs) costs 6 science and gives 3 prestige; a [revolutionary technology](@zone:revolutionary-techs) costs 10 science."
+                                            },
+                                            "blocks": [
+                                                {
+                                                    "kind": "exception",
+                                                    "text": {
+                                                        "fr": "Une technologie demande une technologie reliée de l’étage du dessous : une mineure pour une majeure, une majeure pour une révolutionnaire.",
+                                                        "en": "A technology needs a linked technology of the level below: a minor one for a major one, a major one for a revolutionary one."
+                                                    }
+                                                },
+                                                {
+                                                    "kind": "note",
+                                                    "text": {
+                                                        "fr": "Quand vous prenez une technologie majeure, regardez en secret une des deux technologies révolutionnaires, puis reposez-la face cachée.",
+                                                        "en": "When you take a major technology, look in secret at one of the two revolutionary technologies, then put it back face down."
+                                                    }
+                                                },
+                                                {
+                                                    "kind": "tip",
+                                                    "text": {
+                                                        "fr": "Une technologie révolutionnaire donne un grand avantage. Mais si vous prenez la seconde, la Révolution arrête la partie : soyez prêt.",
+                                                        "en": "A revolutionary technology gives a big advantage. But if you take the second one, the Revolution stops the game: be ready."
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "research-store",
+                                            "title": {
+                                                "fr": "Ranger la tuile",
+                                                "en": "Store the tile"
+                                            },
+                                            "text": {
+                                                "fr": "Posez la tuile dans vos [Diplomata](@zone:patents). Son effet dure jusqu’à la fin de la partie.",
+                                                "en": "Put the tile in your [Diplomata](@zone:patents). Its effect lasts until the end of the game."
+                                            },
+                                            "scene": "guild"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "action-trade",
+                                    "title": { "fr": "Commerce", "en": "Trade" },
+                                    "scene": "city",
+                                    "steps": [
+                                        {
+                                            "id": "trade-buy",
+                                            "title": {
+                                                "fr": "Acheter une carte",
+                                                "en": "Buy a card"
+                                            },
+                                            "text": {
+                                                "fr": "Achetez 1 carte du [Mercatus](@zone:market), 2 si vous avez 3 ouvriers ou plus. Payez son coût en [pièces](@term:coin).",
+                                                "en": "Buy 1 card from the [Mercatus](@zone:market), 2 if you have 3 workers or more. Pay its cost in [coins](@term:coin)."
+                                            },
+                                            "blocks": [
+                                                {
+                                                    "kind": "exception",
+                                                    "text": {
+                                                        "fr": "La carte achetée remplace votre carte du même type : remettez l’ancienne dans la boîte. Une [carte Explorator](@comp:spy-card) s’ajoute, sur l’emplacement Explorator.",
+                                                        "en": "The card you buy replaces your card of the same type: put the old one back in the box. An [Explorator card](@comp:spy-card) is added, on the Explorator slot."
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "trade-refill",
+                                            "title": {
+                                                "fr": "Compléter le marché",
+                                                "en": "Refill the market"
+                                            },
+                                            "text": {
+                                                "fr": "Remplacez chaque carte achetée par la première carte de la [pioche](@zone:market-deck).",
+                                                "en": "Replace each card bought with the top card of the [deck](@zone:market-deck)."
+                                            }
+                                        },
+                                        {
+                                            "id": "trade-sell",
+                                            "title": { "fr": "Vendre", "en": "Sell" },
+                                            "text": {
+                                                "fr": "Vous pouvez aussi vendre des ressources de votre [Horreum](@zone:warehouse) : 1 pièce chacune.",
+                                                "en": "You can also sell resources from your [Horreum](@zone:warehouse): 1 coin each."
+                                            },
+                                            "scene": "guild"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "action-build",
+                                    "title": { "fr": "Construction", "en": "Construction" },
+                                    "scene": "city",
+                                    "steps": [
+                                        {
+                                            "id": "build-cost",
+                                            "title": {
+                                                "fr": "Une construction par ouvrier",
+                                                "en": "One construction per worker"
+                                            },
+                                            "text": {
+                                                "fr": "Vous pouvez faire une construction par ouvrier. Chacune coûte 1 [charbon](@term:coal) et 1 [laiton](@term:brass), pris dans votre [Horreum](@zone:warehouse). Pour chacune, choisissez un atelier ou une pièce de la Grande Machine.",
+                                                "en": "You can make one construction per worker. Each one costs 1 [coal](@term:coal) and 1 [brass](@term:brass), from your [Horreum](@zone:warehouse). For each one, choose a workshop or a Great Machine part."
+                                            },
+                                            "scene": "guild"
+                                        }
+                                    ],
+                                    "flow": "choice",
+                                    "children": [
+                                        {
+                                            "id": "build-option-workshop",
+                                            "title": { "fr": "Un atelier", "en": "A workshop" },
+                                            "scene": "guild",
+                                            "steps": [
+                                                {
+                                                    "id": "build-workshop",
+                                                    "title": {
+                                                        "fr": "Un atelier",
+                                                        "en": "A workshop"
+                                                    },
+                                                    "text": {
+                                                        "fr": "Construisez un atelier dans une case libre de vos [Officinae](@zone:workshops). Il rapporte 2 [prestige](@term:prestige), puis 1 pièce de plus à chaque Repos.",
+                                                        "en": "Build a workshop in a free space of your [Officinae](@zone:workshops). It gives 2 [prestige](@term:prestige), then 1 more coin at each Rest."
+                                                    },
+                                                    "scene": "guild"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "build-option-machine",
+                                            "title": {
+                                                "fr": "Une pièce de la Grande Machine",
+                                                "en": "A Great Machine part"
+                                            },
+                                            "steps": [
+                                                {
+                                                    "id": "build-machine",
+                                                    "title": {
+                                                        "fr": "Une pièce de la Grande Machine",
+                                                        "en": "A Great Machine part"
+                                                    },
+                                                    "text": {
+                                                        "fr": "Posez une [pièce](@comp:machine-part) de la réserve sur la [Grande Machine](@zone:great-machine). Elle rapporte 3 [prestige](@term:prestige).",
+                                                        "en": "Put a [part](@comp:machine-part) from the supply on the [Great Machine](@zone:great-machine). It gives 3 [prestige](@term:prestige)."
+                                                    },
+                                                    "blocks": [
+                                                        {
+                                                            "kind": "note",
+                                                            "text": {
+                                                                "fr": "Les pièces sont limitées : la guilde qui a la [priorité](@term:priority) construit d’abord.",
+                                                                "en": "Parts are limited: the guild with [priority](@term:priority) builds first."
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "action-produce",
+                                    "title": { "fr": "Production", "en": "Production" },
+                                    "scene": "guild",
+                                    "steps": [
+                                        {
+                                            "id": "produce-gain",
+                                            "title": { "fr": "Produire", "en": "Produce" },
+                                            "text": {
+                                                "fr": "Gagnez 1 ressource par ouvrier : [nourriture](@term:food), [charbon](@term:coal) ou [laiton](@term:brass), au choix. Avancez vos marqueurs dans l’[Horreum](@zone:warehouse).",
+                                                "en": "Gain 1 resource per worker: [food](@term:food), [coal](@term:coal) or [brass](@term:brass), your choice. Move your markers up in the [Horreum](@zone:warehouse)."
+                                            },
+                                            "blocks": [
+                                                {
+                                                    "kind": "exception",
+                                                    "text": {
+                                                        "fr": "Une piste de l’Horreum s’arrête à 10 : le reste est perdu.",
+                                                        "en": "A track of the Horreum stops at 10: the rest is lost."
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "action-recruit",
+                                    "title": { "fr": "Recrutement", "en": "Recruitment" },
+                                    "scene": "city",
+                                    "steps": [
+                                        {
+                                            "id": "recruit-hire",
+                                            "title": { "fr": "Embaucher", "en": "Hire" },
+                                            "text": {
+                                                "fr": "Prenez des ouvriers dans l’[Officium](@zone:hiring-hall), jusqu’à 1 par ouvrier sur votre carte. Payez 2 [pièces](@term:coin) par recrue.",
+                                                "en": "Take workers from the [Officium](@zone:hiring-hall), up to 1 per worker on your card. Pay 2 [coins](@term:coin) per recruit."
+                                            },
+                                            "blocks": [
+                                                {
+                                                    "kind": "note",
+                                                    "text": {
+                                                        "fr": "L’Officium se vide vite : la guilde qui a la [priorité](@term:priority) embauche d’abord.",
+                                                        "en": "The Officium empties fast: the guild with [priority](@term:priority) hires first."
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "recruit-place",
+                                            "title": {
+                                                "fr": "Loger les recrues",
+                                                "en": "House the recruits"
+                                            },
+                                            "text": {
+                                                "fr": "Les recrues vont dans votre [Dormitorium](@zone:dormitory).",
+                                                "en": "The recruits go to your [Dormitorium](@zone:dormitory)."
+                                            },
+                                            "scene": "guild",
+                                            "blocks": [
+                                                {
+                                                    "kind": "tip",
+                                                    "text": {
+                                                        "fr": "Chaque recrue devra être nourrie à chaque fin de semaine.",
+                                                        "en": "Each recruit must be fed at the end of every week."
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "action-expedition",
+                                    "title": { "fr": "Expédition", "en": "Expedition" },
+                                    "scene": "city",
+                                    "when": { "module": "airships" },
+                                    "steps": [
+                                        {
+                                            "id": "expedition-send",
+                                            "title": {
+                                                "fr": "Envoyer un dirigeable",
+                                                "en": "Send an airship"
+                                            },
+                                            "text": {
+                                                "fr": "Pour chaque groupe de 2 ouvriers, posez 1 de vos [dirigeables](@comp:airship) sur le [Portus aerius](@zone:docks).",
+                                                "en": "For each group of 2 workers, put 1 of your [airships](@comp:airship) on the [Portus aerius](@zone:docks)."
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "decidedBy": {
+                                "fr": "Le type d’action résolu",
+                                "en": "The action type being resolved"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "airship-return",
+                    "title": {
+                        "fr": "Samedi : retour des dirigeables",
+                        "en": "Saturday: return of the airships"
+                    },
+                    "scene": "city",
+                    "when": { "module": "airships" },
+                    "steps": [
+                        {
+                            "id": "airship-gain",
+                            "title": { "fr": "Le butin", "en": "The loot" },
+                            "text": {
+                                "fr": "Chaque dirigeable du [Portus aerius](@zone:docks) rapporte 2 [science](@term:science) et 1 [prestige](@term:prestige) à sa guilde, puis lui est rendu.",
+                                "en": "Each airship on the [Portus aerius](@zone:docks) gives 2 [science](@term:science) and 1 [prestige](@term:prestige) to its guild, then goes back to it."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "week-end",
+                    "title": { "fr": "Dimanche : fin de semaine", "en": "Sunday: end of the week" },
+                    "scene": "guild",
+                    "steps": [
+                        {
+                            "id": "end-return",
+                            "title": { "fr": "Les derniers ouvriers", "en": "The last workers" },
+                            "text": {
+                                "fr": "Les ouvriers encore sur vos [cartes](@zone:program-slots) retournent au [Dormitorium](@zone:dormitory). Gagnez 1 [science](@term:science) pour chacun : ils ont observé la cité toute la semaine.",
+                                "en": "The workers still on your [cards](@zone:program-slots) go back to the [Dormitorium](@zone:dormitory). Gain 1 [science](@term:science) for each: they watched the city all week."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "tip",
+                                    "text": {
+                                        "fr": "Jeudi, au [repos](@step:rest-withdraw), un ouvrier retiré rapporte 2 pièces, tout de suite. Laissé sur sa carte, il peut encore agir vendredi, avec des [heures supplémentaires](@comp:tech-overtime) ; sinon, il rapporte 1 science dimanche.",
+                                        "en": "On Thursday, at the [rest](@step:rest-withdraw), a withdrawn worker earns 2 coins, right away. Left on its card, it can still act on Friday, with [overtime](@comp:tech-overtime); otherwise, it earns 1 science on Sunday."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "end-wages",
+                            "title": { "fr": "Les salaires", "en": "Wages" },
+                            "text": {
+                                "fr": "Payez 1 [nourriture](@term:food) par ouvrier de votre guilde, avec votre marqueur de l’[Horreum](@zone:warehouse).",
+                                "en": "Pay 1 [food](@term:food) per worker of your guild, with your marker in the [Horreum](@zone:warehouse)."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Pour chaque ouvrier que vous ne pouvez pas nourrir, posez 1 de vos [cubes de tension](@comp:unrest-cube) sur le Tumultus et perdez 1 [prestige](@term:prestige).",
+                                        "en": "For each worker you cannot feed, put 1 of your [unrest cubes](@comp:unrest-cube) on the Tumultus and lose 1 [prestige](@term:prestige)."
+                                    }
+                                },
+                                {
+                                    "kind": "note",
+                                    "text": {
+                                        "fr": "L’automate ne paie pas de salaire.",
+                                        "en": "The automaton pays no wages."
+                                    },
+                                    "when": { "module": "automaton" }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "end-check",
+                            "title": { "fr": "Une fin ?", "en": "An ending?" },
+                            "text": {
+                                "fr": "Vérifiez les trois [fins de partie](@section:end) : la [Grande Machine](@zone:great-machine), la [case de l’Émeute](@zone:riot-space) et les [technologies révolutionnaires](@zone:revolutionary-techs).",
+                                "en": "Check the three [endings](@section:end): the [Great Machine](@zone:great-machine), the [Riot space](@zone:riot-space) and the [revolutionary technologies](@zone:revolutionary-techs)."
+                            },
+                            "scene": "city"
+                        },
+                        {
+                            "id": "end-reset",
+                            "title": {
+                                "fr": "Préparer la semaine suivante",
+                                "en": "Prepare the next week"
+                            },
+                            "text": {
+                                "fr": "Retirez les marqueurs de type de l’[Ordo](@zone:order-track). Le [Sifflet](@comp:whistle) passe à la guilde de gauche.",
+                                "en": "Take the type markers off the [Ordo](@zone:order-track). The [whistle](@comp:whistle) passes to the guild on the left."
+                            },
+                            "scene": "city"
+                        }
+                    ]
+                }
+            ],
+            "steps": [
+                {
+                    "id": "week-days",
+                    "title": { "fr": "Sept jours", "en": "Seven days" },
+                    "text": {
+                        "fr": "Lundi, la [préparation](@section:preparation). Mardi, la [programmation](@section:programming). Mercredi, la [révélation](@section:revelation). Jeudi, le [repos](@section:rest). Vendredi, la [résolution](@section:resolution). Dimanche, la [fin de semaine](@section:week-end).",
+                        "en": "Monday, [preparation](@section:preparation). Tuesday, [programming](@section:programming). Wednesday, [reveal](@section:revelation). Thursday, [rest](@section:rest). Friday, [resolution](@section:resolution). Sunday, the [end of the week](@section:week-end)."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "when": { "not": { "module": "airships" } },
+                            "text": {
+                                "fr": "Le samedi, la cité chôme : il ne se passe rien.",
+                                "en": "On Saturday, the city rests: nothing happens."
+                            }
+                        },
+                        {
+                            "kind": "note",
+                            "when": { "module": "airships" },
+                            "text": {
+                                "fr": "Samedi, les [dirigeables reviennent](@section:airship-return).",
+                                "en": "On Saturday, the [airships come back](@section:airship-return)."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "end",
+            "type": "end",
+            "title": { "fr": "Fin de partie", "en": "End of the game" },
+            "intro": {
+                "fr": "La première fin déclenchée arrête la partie.",
+                "en": "The first ending triggered stops the game."
+            },
+            "scene": "city",
+            "flow": "branch",
+            "children": [
+                {
+                    "id": "end-machine",
+                    "title": { "fr": "La Grande Machine", "en": "The Great Machine" },
+                    "steps": [
+                        {
+                            "id": "machine-complete",
+                            "title": {
+                                "fr": "La Machine est achevée",
+                                "en": "The Machine is complete"
+                            },
+                            "text": {
+                                "fr": "Quand la dernière [pièce](@comp:machine-part) de la réserve est posée sur la [Grande Machine](@zone:great-machine), finissez la semaine. La partie s’arrête ensuite. [Décompte](@section:score-machine).",
+                                "en": "When the last [part](@comp:machine-part) of the supply is placed on the [Great Machine](@zone:great-machine), finish the week. Then the game ends. [Scoring](@section:score-machine)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "end-riot",
+                    "title": { "fr": "L’Émeute", "en": "The Riot" },
+                    "steps": [
+                        {
+                            "id": "riot-reached",
+                            "title": { "fr": "La cité se soulève", "en": "The city rises up" },
+                            "text": {
+                                "fr": "Quand un cube atteint la [case de l’Émeute](@zone:riot-space), la partie s’arrête tout de suite, même au milieu d’une phase. [Décompte](@section:score-riot).",
+                                "en": "When a cube reaches the [Riot space](@zone:riot-space), the game ends at once, even in the middle of a phase. [Scoring](@section:score-riot)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "end-revolution",
+                    "title": { "fr": "La Révolution de l’Éther", "en": "The Ether Revolution" },
+                    "steps": [
+                        {
+                            "id": "revolution-reached",
+                            "title": {
+                                "fr": "La course à l’Éther",
+                                "en": "The race for the Ether"
+                            },
+                            "text": {
+                                "fr": "Quand une guilde prend la seconde [technologie révolutionnaire](@zone:revolutionary-techs), la cité s’emballe : finissez la semaine. La partie s’arrête ensuite. [Décompte](@section:score-revolution).",
+                                "en": "When a guild takes the second [revolutionary technology](@zone:revolutionary-techs), the city runs wild: finish the week. Then the game ends. [Scoring](@section:score-revolution)."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "tip",
+                                    "text": {
+                                        "fr": "La première technologie révolutionnaire ne termine rien. C’est la seconde, la course de trop, qui déclenche la Révolution.",
+                                        "en": "The first revolutionary technology ends nothing. The second one, the race too far, triggers the Revolution."
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "decidedBy": { "fr": "La première fin déclenchée", "en": "The first ending triggered" }
+        },
+        {
+            "id": "scoring",
+            "type": "scoring",
+            "title": { "fr": "Décompte", "en": "Scoring" },
+            "intro": {
+                "fr": "Le décompte dépend de la fin de partie.",
+                "en": "The scoring depends on the ending."
+            },
+            "scene": "city",
+            "flow": "branch",
+            "steps": [
+                {
+                    "id": "score-ties",
+                    "title": { "fr": "Égalité", "en": "Ties" },
+                    "text": {
+                        "fr": "Après le décompte, la guilde qui a le plus de prestige gagne. En cas d’égalité, celle qui a le plus d’ouvriers gagne. Sinon, elles partagent la victoire.",
+                        "en": "After scoring, the guild with the most prestige wins. In case of a tie, the one with the most workers wins. Otherwise, they share the victory."
+                    },
+                    "focus": ["zone:prestige-track"]
+                }
+            ],
+            "children": [
+                {
+                    "id": "score-machine",
+                    "title": { "fr": "Après la Grande Machine", "en": "After the Great Machine" },
+                    "steps": [
+                        {
+                            "id": "score-machine-coins",
+                            "title": { "fr": "Les bâtisseurs", "en": "The builders" },
+                            "text": {
+                                "fr": "Chaque guilde gagne 1 [prestige](@zone:prestige-track) par lot de 3 pièces qui lui restent.",
+                                "en": "Each guild gains 1 [prestige](@zone:prestige-track) per set of 3 coins it has left."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "score-riot",
+                    "title": { "fr": "Après l’Émeute", "en": "After the Riot" },
+                    "steps": [
+                        {
+                            "id": "score-riot-cubes",
+                            "title": { "fr": "Les coupables", "en": "The culprits" },
+                            "text": {
+                                "fr": "Chaque guilde perd 2 [prestige](@zone:prestige-track) par cube de sa couleur sur le [Tumultus](@zone:unrest-track).",
+                                "en": "Each guild loses 2 [prestige](@zone:prestige-track) per cube of its color on the [Tumultus](@zone:unrest-track)."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "La guilde qui a le plus de cubes sur le Tumultus ne peut pas gagner, quel que soit son prestige.",
+                                        "en": "The guild with the most cubes on the Tumultus cannot win, whatever its prestige."
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "score-revolution",
+                    "title": { "fr": "Après la Révolution", "en": "After the Revolution" },
+                    "steps": [
+                        {
+                            "id": "score-revolution-techs",
+                            "title": { "fr": "Les savants", "en": "The scholars" },
+                            "text": {
+                                "fr": "Chaque guilde gagne 2 [prestige](@zone:prestige-track) par technologie, et 5 de plus par [technologie révolutionnaire](@zone:revolutionary-techs).",
+                                "en": "Each guild gains 2 [prestige](@zone:prestige-track) per technology, and 5 more per [revolutionary technology](@zone:revolutionary-techs)."
+                            }
+                        }
+                    ]
+                }
+            ],
+            "decidedBy": {
+                "fr": "La fin qui a arrêté la partie",
+                "en": "The ending that stopped the game"
+            }
+        },
+        {
+            "id": "examples",
+            "type": "examples",
+            "title": { "fr": "Exemples", "en": "Examples" },
+            "children": [
+                {
+                    "id": "example-week",
+                    "title": {
+                        "fr": "Une semaine à trois guildes",
+                        "en": "A week with three guilds"
+                    },
+                    "steps": [
+                        {
+                            "id": "ex-program",
+                            "title": { "fr": "Les programmes", "en": "The programs" },
+                            "text": {
+                                "fr": "Ferrum, Cuprum et Argentum ont programmé leurs [ouvriers](@comp:worker). Le dé a donné 2. Cuprum a acheté une [Grue à vapeur](@comp:card-steam-crane) : sa carte Construction a un [modificateur](@term:modifier) de +1.",
+                                "en": "Ferrum, Cuprum and Argentum have programmed their [workers](@comp:worker). The die rolled 2. Cuprum bought a [Steam Crane](@comp:card-steam-crane): its Construction card has a [modifier](@term:modifier) of +1."
+                            },
+                            "image": "example-reveal"
+                        },
+                        {
+                            "id": "ex-strength",
+                            "title": {
+                                "fr": "La force des types",
+                                "en": "The strength of the types"
+                            },
+                            "text": {
+                                "fr": "[Force](@term:strength) des types : Recherche 2, Commerce 4, Construction 3 (2 ouvriers et le modificateur +1), Production 4, Recrutement 0.",
+                                "en": "[Strength](@term:strength) of the types: Research 2, Trade 4, Construction 3 (2 workers and the +1 modifier), Production 4, Recruitment 0."
+                            },
+                            "image": "example-reveal"
+                        },
+                        {
+                            "id": "ex-order",
+                            "title": { "fr": "L’Ordo", "en": "The Ordo" },
+                            "text": {
+                                "fr": "Commerce et Production sont à égalité avec 4, sans modificateur : l’ordre de départage place le Commerce devant. Le dé vaut 2 : le Commerce et la Production sont [déclenchés](@term:triggered).",
+                                "en": "Trade and Production are tied at 4, with no modifier: the tie order puts Trade first. The die is 2: Trade and Production are [triggered](@term:triggered)."
+                            },
+                            "image": "example-order"
+                        },
+                        {
+                            "id": "ex-rest",
+                            "title": { "fr": "Le Repos", "en": "The Rest" },
+                            "text": {
+                                "fr": "La Recherche n’est pas déclenchée : Argentum retire ses 2 ouvriers et gagne 4 pièces. La Construction, troisième, ne l’est pas non plus. Mais Cuprum, qui a les [Heures supplémentaires](@comp:tech-overtime), y laisse ses 2 ouvriers.",
+                                "en": "Research is not triggered: Argentum withdraws its 2 workers and gains 4 coins. Construction, third, is not triggered either. But Cuprum, who has [Overtime](@comp:tech-overtime), leaves its 2 workers there."
+                            },
+                            "image": "example-reveal"
+                        },
+                        {
+                            "id": "ex-resolution",
+                            "title": { "fr": "La Résolution", "en": "The Resolution" },
+                            "text": {
+                                "fr": "Commerce : Ferrum (3 ouvriers) achète avant Cuprum (1). Production : Argentum (2) a la [priorité](@term:priority) ; Ferrum et Cuprum sont à égalité, et Cuprum, qui porte le [Sifflet](@comp:whistle), passe devant.",
+                                "en": "Trade: Ferrum (3 workers) buys before Cuprum (1). Production: Argentum (2) has [priority](@term:priority); Ferrum and Cuprum are tied, and Cuprum, who holds the [whistle](@comp:whistle), goes first."
+                            },
+                            "image": "example-reveal"
+                        },
+                        {
+                            "id": "ex-overtime",
+                            "title": { "fr": "Des heures supplémentaires", "en": "Overtime" },
+                            "text": {
+                                "fr": "Les deux types déclenchés sont résolus. Cuprum fait des [heures supplémentaires](@comp:tech-overtime) : il pose 1 [cube de tension](@comp:unrest-cube) sur le Tumultus, et la Construction, classée troisième, est résolue aussi. Ses 2 ouvriers laissés jeudi construisent 2 fois.",
+                                "en": "Both triggered types are resolved. Cuprum works [overtime](@comp:tech-overtime): it puts 1 [unrest cube](@comp:unrest-cube) on the Tumultus, and Construction, ranked third, is resolved too. Its 2 workers left on Thursday build twice."
+                            },
+                            "image": "example-order"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reference",
+            "type": "reference",
+            "title": { "fr": "Cartes et technologies", "en": "Cards and technologies" },
+            "scene": "city",
+            "children": [
+                {
+                    "id": "ref-base-cards",
+                    "title": { "fr": "Cartes de base", "en": "Basic cards" },
+                    "steps": [
+                        {
+                            "id": "ref-research-base",
+                            "title": { "fr": "Laboratoire", "en": "Laboratory" },
+                            "text": {
+                                "fr": "La [Recherche](@term:research) de départ. [Voir l’action](@section:action-research).",
+                                "en": "The starting [Research](@term:research). [See the action](@section:action-research)."
+                            },
+                            "image": "card-research-base"
+                        },
+                        {
+                            "id": "ref-trade-base",
+                            "title": { "fr": "Comptoir", "en": "Trading Post" },
+                            "text": {
+                                "fr": "Le [Commerce](@term:trade) de départ. [Voir l’action](@section:action-trade).",
+                                "en": "The starting [Trade](@term:trade). [See the action](@section:action-trade)."
+                            },
+                            "image": "card-trade-base"
+                        },
+                        {
+                            "id": "ref-build-base",
+                            "title": { "fr": "Atelier de montage", "en": "Assembly Shop" },
+                            "text": {
+                                "fr": "La [Construction](@term:build) de départ. [Voir l’action](@section:action-build).",
+                                "en": "The starting [Construction](@term:build). [See the action](@section:action-build)."
+                            },
+                            "image": "card-build-base"
+                        },
+                        {
+                            "id": "ref-produce-base",
+                            "title": { "fr": "Fonderie", "en": "Foundry" },
+                            "text": {
+                                "fr": "La [Production](@term:produce) de départ. [Voir l’action](@section:action-produce).",
+                                "en": "The starting [Production](@term:produce). [See the action](@section:action-produce)."
+                            },
+                            "image": "card-produce-base"
+                        },
+                        {
+                            "id": "ref-recruit-base",
+                            "title": { "fr": "Bureau d’embauche", "en": "Hiring Office" },
+                            "text": {
+                                "fr": "Le [Recrutement](@term:recruit) de départ. [Voir l’action](@section:action-recruit).",
+                                "en": "The starting [Recruitment](@term:recruit). [See the action](@section:action-recruit)."
+                            },
+                            "image": "card-recruit-base"
+                        },
+                        {
+                            "id": "ref-expedition-base",
+                            "title": { "fr": "Hangar", "en": "Hangar" },
+                            "text": {
+                                "fr": "L’[Expédition](@term:expedition) de départ. [Voir l’action](@section:action-expedition).",
+                                "en": "The starting [Expedition](@term:expedition). [See the action](@section:action-expedition)."
+                            },
+                            "image": "card-expedition-base",
+                            "when": { "module": "airships" }
+                        }
+                    ]
+                },
+                {
+                    "id": "ref-market-cards",
+                    "title": { "fr": "Cartes du marché", "en": "Market cards" },
+                    "steps": [
+                        {
+                            "id": "ref-blast-furnace",
+                            "title": { "fr": "Haut-fourneau", "en": "Blast Furnace" },
+                            "text": {
+                                "fr": "Une [Production](@term:produce) plus forte, avec 1 charbon en plus.",
+                                "en": "A stronger [Production](@term:produce), with 1 extra coal."
+                            },
+                            "image": "card-blast-furnace"
+                        },
+                        {
+                            "id": "ref-guild-exchange",
+                            "title": { "fr": "Bourse des guildes", "en": "Guild Exchange" },
+                            "text": {
+                                "fr": "Un [Commerce](@term:trade) qui achète plus et vend mieux.",
+                                "en": "A [Trade](@term:trade) that buys more and sells better."
+                            },
+                            "image": "card-guild-exchange"
+                        },
+                        {
+                            "id": "ref-cog-academy",
+                            "title": { "fr": "Académie des rouages", "en": "Cog Academy" },
+                            "text": {
+                                "fr": "Une [Recherche](@term:research) avec un modificateur de +2 : elle pousse fort son type dans l’Ordo.",
+                                "en": "A [Research](@term:research) with a +2 modifier: it pushes its type hard up the Ordo."
+                            },
+                            "image": "card-cog-academy"
+                        },
+                        {
+                            "id": "ref-steam-crane",
+                            "title": { "fr": "Grue à vapeur", "en": "Steam Crane" },
+                            "text": {
+                                "fr": "Une [Construction](@term:build) qui ne demande qu’une ressource par construction.",
+                                "en": "A [Construction](@term:build) that needs only one resource per construction."
+                            },
+                            "image": "card-steam-crane"
+                        },
+                        {
+                            "id": "ref-press-gang",
+                            "title": { "fr": "Racoleurs", "en": "Press Gang" },
+                            "text": {
+                                "fr": "Un [Recrutement](@term:recruit) bon marché, qui fâche la cité.",
+                                "en": "A cheap [Recruitment](@term:recruit) that angers the city."
+                            },
+                            "image": "card-press-gang"
+                        }
+                    ]
+                },
+                {
+                    "id": "ref-spy-cards",
+                    "title": { "fr": "Cartes Explorator", "en": "Explorator cards" },
+                    "intro": {
+                        "fr": "Une [carte Explorator](@comp:spy-card) est déclenchée par un type mais applique l’effet d’un autre.",
+                        "en": "An [Explorator card](@comp:spy-card) is triggered by one type but applies the effect of another."
+                    },
+                    "steps": [
+                        {
+                            "id": "ref-smuggler",
+                            "title": { "fr": "Contrebandier", "en": "Smuggler" },
+                            "text": {
+                                "fr": "Produisez quand le [Commerce](@term:trade) est déclenché.",
+                                "en": "Produce when [Trade](@term:trade) is triggered."
+                            },
+                            "image": "card-smuggler"
+                        },
+                        {
+                            "id": "ref-industrial-spy",
+                            "title": { "fr": "Espion industriel", "en": "Industrial Spy" },
+                            "text": {
+                                "fr": "Faites de la recherche quand la [Construction](@term:build) est déclenchée.",
+                                "en": "Do research when [Construction](@term:build) is triggered."
+                            },
+                            "image": "card-industrial-spy"
+                        },
+                        {
+                            "id": "ref-mad-inventor",
+                            "title": { "fr": "L’Inventeur fou", "en": "The Mad Inventor" },
+                            "text": {
+                                "fr": "La carte promotionnelle : une recherche doublée et un pouvoir sur le dé.",
+                                "en": "The promo card: doubled research and a power over the die."
+                            },
+                            "image": "card-mad-inventor",
+                            "when": { "module": "mad-inventor" }
+                        }
+                    ]
+                },
+                {
+                    "id": "ref-techs",
+                    "title": { "fr": "Technologies", "en": "Technologies" },
+                    "steps": [
+                        {
+                            "id": "ref-minor-techs",
+                            "title": { "fr": "Technologies mineures", "en": "Minor technologies" },
+                            "text": {
+                                "fr": "Les [technologies mineures](@zone:minor-techs) coûtent 3 science : [Heures supplémentaires](@comp:tech-overtime), [Ingénieur du hasard](@comp:tech-dice-engineer), [Cantine populaire](@comp:tech-canteen) et [Lanternes à gaz](@comp:tech-gas-lamps).",
+                                "en": "The [minor technologies](@zone:minor-techs) cost 3 science: [Overtime](@comp:tech-overtime), [Chance Engineer](@comp:tech-dice-engineer), [People’s Canteen](@comp:tech-canteen) and [Gas Lamps](@comp:tech-gas-lamps)."
+                            }
+                        },
+                        {
+                            "id": "ref-major-techs",
+                            "title": { "fr": "Technologies majeures", "en": "Major technologies" },
+                            "text": {
+                                "fr": "Les [technologies majeures](@zone:major-techs) coûtent 6 science : [Machine à vapeur](@comp:tech-steam-engine), [Télégraphe](@comp:tech-telegraph) et [Machine à différences](@comp:tech-difference-engine). Chacune laisse regarder une technologie révolutionnaire.",
+                                "en": "The [major technologies](@zone:major-techs) cost 6 science: [Steam Engine](@comp:tech-steam-engine), [Telegraph](@comp:tech-telegraph) and [Difference Engine](@comp:tech-difference-engine). Each one lets you look at a revolutionary technology."
+                            }
+                        },
+                        {
+                            "id": "ref-revolutionary-techs",
+                            "title": {
+                                "fr": "Technologies révolutionnaires",
+                                "en": "Revolutionary technologies"
+                            },
+                            "text": {
+                                "fr": "Les [technologies révolutionnaires](@zone:revolutionary-techs) coûtent 10 science. Il y en a 4 : [Cœur d’Éther](@comp:tech-ether-core), [Ouvriers mécaniques](@comp:tech-clockwork-workers), [Grand Orateur](@comp:tech-orator) et [Oracle mécanique](@comp:tech-oracle). Seules 2 sont en jeu, face cachée.",
+                                "en": "The [revolutionary technologies](@zone:revolutionary-techs) cost 10 science. There are 4 of them: [Ether Core](@comp:tech-ether-core), [Clockwork Workers](@comp:tech-clockwork-workers), [Great Orator](@comp:tech-orator) and [Mechanical Oracle](@comp:tech-oracle). Only 2 are in play, face down."
+                            },
+                            "blocks": [
+                                {
+                                    "kind": "exception",
+                                    "text": {
+                                        "fr": "Quand les deux sont prises, c’est la [Révolution de l’Éther](@section:end-revolution) : la partie s’arrête à la fin de la semaine.",
+                                        "en": "When both are taken, this is the [Ether Revolution](@section:end-revolution): the game ends at the end of the week."
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "faq",
+            "type": "faq",
+            "title": { "fr": "Questions fréquentes", "en": "Frequently asked questions" },
+            "steps": [
+                {
+                    "id": "faq-zero",
+                    "title": {
+                        "fr": "Une carte sans ouvrier compte-t-elle ?",
+                        "en": "Does a card without workers count?"
+                    },
+                    "text": {
+                        "fr": "Non. Elle n’ajoute rien à la [force](@term:strength) de son type, même avec un [modificateur](@term:modifier).",
+                        "en": "No. It adds nothing to the [strength](@term:strength) of its type, even with a [modifier](@term:modifier)."
+                    }
+                },
+                {
+                    "id": "faq-withdraw",
+                    "title": {
+                        "fr": "Le Repos peut-il changer l’Ordo ?",
+                        "en": "Can the Rest change the Ordo?"
+                    },
+                    "text": {
+                        "fr": "Non. L’Ordo est fixé à la [Révélation](@section:revelation). Retirer des ouvriers ne change que votre [priorité](@term:priority) et vos effets.",
+                        "en": "No. The Ordo is set at the [Reveal](@section:revelation). Withdrawing workers only changes your [priority](@term:priority) and your effects."
+                    }
+                },
+                {
+                    "id": "faq-left-workers",
+                    "title": {
+                        "fr": "Que rapporte un ouvrier laissé sur une carte ?",
+                        "en": "What does a worker left on a card earn?"
+                    },
+                    "text": {
+                        "fr": "S’il agit (son type est déclenché, ou résolu en [heures supplémentaires](@step:res-next)), il retourne au dortoir sans rien gagner. Sinon, il rapporte 1 [science](@term:science) en [fin de semaine](@step:end-return). Retiré au [repos](@step:rest-withdraw), il aurait rapporté 2 pièces.",
+                        "en": "If it acts (its type is triggered, or resolved with [overtime](@step:res-next)), it goes back to the dormitory and earns nothing. Otherwise, it earns 1 [science](@term:science) at the [end of the week](@step:end-return). Withdrawn at the [rest](@step:rest-withdraw), it would have earned 2 coins."
+                    }
+                },
+                {
+                    "id": "faq-food",
+                    "title": {
+                        "fr": "Et si je ne peux pas nourrir mes ouvriers ?",
+                        "en": "What if I cannot feed my workers?"
+                    },
+                    "text": {
+                        "fr": "Vous ajoutez un cube de tension et perdez 1 prestige par ouvrier affamé. Voir [les salaires](@step:end-wages).",
+                        "en": "You add an unrest cube and lose 1 prestige per hungry worker. See [wages](@step:end-wages)."
+                    }
+                },
+                {
+                    "id": "faq-spy",
+                    "title": {
+                        "fr": "Pour quel type compte une carte Explorator ?",
+                        "en": "Which type does an Explorator card count for?"
+                    },
+                    "text": {
+                        "fr": "Pour le type qui la déclenche, imprimé en haut à gauche. L’effet est celui d’un autre type. Voir [la carte Explorator](@step:prog-spy).",
+                        "en": "For the type that triggers it, printed in the top left corner. The effect is that of another type. See [the Explorator card](@step:prog-spy)."
+                    }
+                },
+                {
+                    "id": "faq-two-ends",
+                    "title": {
+                        "fr": "Et si deux fins arrivent en même temps ?",
+                        "en": "What if two endings happen at the same time?"
+                    },
+                    "text": {
+                        "fr": "L’[Émeute](@section:end-riot) passe avant tout : elle arrête la partie tout de suite. Sinon, la [Révolution](@section:end-revolution) passe avant la [Grande Machine](@section:end-machine).",
+                        "en": "The [Riot](@section:end-riot) comes first: it stops the game at once. Otherwise, the [Revolution](@section:end-revolution) comes before the [Great Machine](@section:end-machine)."
+                    }
+                },
+                {
+                    "id": "faq-revolutionary",
+                    "title": {
+                        "fr": "Puis-je prendre une technologie révolutionnaire sans l’avoir regardée ?",
+                        "en": "Can I take a revolutionary technology without looking at it?"
+                    },
+                    "text": {
+                        "fr": "Oui. Vous la découvrez en la prenant. Il vous faut quand même une technologie majeure reliée. Voir [acheter des technologies](@step:research-buy).",
+                        "en": "Yes. You discover it when you take it. You still need a linked major technology. See [buy technologies](@step:research-buy)."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "lore",
+            "type": "custom",
+            "title": { "fr": "L’univers", "en": "The world" },
+            "scene": "city",
+            "steps": [
+                {
+                    "id": "lore-city",
+                    "title": { "fr": "Civitas Machinarum", "en": "Civitas Machinarum" },
+                    "text": {
+                        "fr": "Sous un ciel de suie, la cité ne dort jamais. Les guildes se disputent ses ateliers, ses marchés et ses savants. Toutes rêvent d’achever la [Machina magna](@zone:great-machine), dont personne ne sait à quoi elle servira.",
+                        "en": "Under a sky of soot, the city never sleeps. The guilds fight over its workshops, its markets and its scholars. All of them dream of completing the [Machina magna](@zone:great-machine), and no one knows what it will do."
+                    }
+                },
+                {
+                    "id": "lore-ether",
+                    "title": { "fr": "L’Éther", "en": "The Ether" },
+                    "text": {
+                        "fr": "Les savants de l’[Arbor scientiae](@zone:major-techs) cherchent l’Éther, une vapeur plus légère que l’air. Chaque guilde veut ses [secrets](@zone:revolutionary-techs). Mais quand les deux seront percés, la cité, ivre de vitesse, fera sa révolution.",
+                        "en": "The scholars of the [Arbor scientiae](@zone:major-techs) seek the Ether, a steam lighter than air. Each guild wants its [secrets](@zone:revolutionary-techs). But once both are uncovered, the city, drunk on speed, will start its revolution."
+                    }
+                },
+                {
+                    "id": "lore-people",
+                    "title": { "fr": "Le peuple", "en": "The people" },
+                    "text": {
+                        "fr": "Les ouvriers se taisent tant qu’ils mangent. Quand la [tension](@term:unrest) monte sur le [Tumultus](@zone:unrest-track), la cité gronde.",
+                        "en": "The workers stay quiet as long as they eat. When [unrest](@term:unrest) rises on the [Tumultus](@zone:unrest-track), the city rumbles."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "about",
+            "type": "custom",
+            "title": { "fr": "Ce que montre cette démo", "en": "What this demo shows" },
+            "scene": "city",
+            "steps": [
+                {
+                    "id": "about-purpose",
+                    "title": { "fr": "Un jeu pour montrer Ludex", "en": "A game to show Ludex" },
+                    "text": {
+                        "fr": "*Demo ex Machina* est un jeu imaginaire. Ses règles utilisent chaque possibilité du format Ludex au moins une fois. Ces pages disent où les trouver.",
+                        "en": "*Demo ex Machina* is an imaginary game. Its rules use every feature of the Ludex format at least once. These pages tell where to find them."
+                    }
+                },
+                {
+                    "id": "about-scenes",
+                    "title": { "fr": "Scènes et zones", "en": "Scenes and zones" },
+                    "text": {
+                        "fr": "Quatre scènes : la table de la [mise en place](@section:setup), le plateau commun, le [plateau de guilde](@section:components-guild) et une [carte agrandie](@section:components-card). Les zones sont des rectangles ou des polygones, comme l’[Horloge](@zone:clock) ou les [technologies révolutionnaires](@zone:revolutionary-techs).",
+                        "en": "Four scenes: the table of the [setup](@section:setup), the city board, the [guild board](@section:components-guild) and an [enlarged card](@section:components-card). Zones are rectangles or polygons, like the [Clock](@zone:clock) or the [revolutionary technologies](@zone:revolutionary-techs)."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "tip",
+                            "text": {
+                                "fr": "Cliquez sur une zone du plateau : elle ouvre l’étape qui l’explique. Les [technologies majeures](@zone:major-techs) ouvrent leur [fiche](@step:ref-major-techs).",
+                                "en": "Click a zone of the board: it opens the step that explains it. The [major technologies](@zone:major-techs) open their [sheet](@step:ref-major-techs)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "about-links",
+                    "title": { "fr": "Les liens", "en": "Links" },
+                    "text": {
+                        "fr": "Un lien montre une zone ([le marché](@zone:market)), un matériel ([le dé](@comp:clock-die)) ou un terme ([priorité](@term:priority)). Il ouvre aussi une section ([le Repos](@section:rest)) ou une étape ([l’exemple de l’Ordo](@step:ex-order)), puis permet de revenir ici.",
+                        "en": "A link shows a zone ([the market](@zone:market)), a component ([the die](@comp:clock-die)) or a term ([priority](@term:priority)). It also opens a section ([the Rest](@section:rest)) or a step ([the Ordo example](@step:ex-order)), then lets you come back here."
+                    }
+                },
+                {
+                    "id": "about-conditions",
+                    "title": { "fr": "Joueurs et modules", "en": "Players and modules" },
+                    "text": {
+                        "fr": "Changez le nombre de joueurs et les modules dans la configuration du jeu. Le texte change : la [mise en place](@step:setup-supply) donne le nombre de pièces de la Grande Machine, et la cinquième case du marché n’apparaît qu’à 5 joueurs ou avec les Dirigeables.",
+                        "en": "Change the player count and the modules in the game settings. The text changes: the [setup](@step:setup-supply) gives the number of Great Machine parts, and the fifth market space only appears with 5 players or with the Airships."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "Les modules montrent trois sortes de changements : **compléter** une étape (Dirigeables, à la [mise en place](@step:setup-screen)), **remplacer** une règle (l’Horloge réglée, en [Préparation](@section:preparation)) et **insérer** une phase (le retour des dirigeables, avant la [fin de semaine](@section:week-end)).",
+                                "en": "The modules show three kinds of changes: **add to** a step (Airships, at [setup](@step:setup-screen)), **replace** a rule (the Set Clock, in [Preparation](@section:preparation)) and **insert** a phase (the return of the airships, before the [end of the week](@section:week-end))."
+                            }
+                        },
+                        {
+                            "kind": "note",
+                            "text": {
+                                "fr": "L’Automate n’est proposé qu’à 2 joueurs. L’Inventeur fou demande les Dirigeables et ne va pas avec l’Horloge réglée.",
+                                "en": "The Automaton is only offered with 2 players. The Mad Inventor needs the Airships and does not go with the Set Clock."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "about-flows",
+                    "title": { "fr": "L’arbre du tour", "en": "The round tree" },
+                    "text": {
+                        "fr": "La [semaine](@section:gameplay) est une boucle. La [Programmation](@section:programming) est simultanée. La [Résolution](@section:resolution) est une boucle dans la boucle. [Les actions](@section:actions) dépendent du cas : c’est le type résolu qui décide, pas le joueur, comme pour les [fins de partie](@section:end). La [Construction](@section:action-build), elle, est un vrai choix.",
+                        "en": "The [week](@section:gameplay) is a loop. [Programming](@section:programming) is simultaneous. The [Resolution](@section:resolution) is a loop inside the loop. [The actions](@section:actions) depend on the case: the resolved type decides, not the player, as for the [endings](@section:end). [Construction](@section:action-build), on the other hand, is a real choice."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "tip",
+                            "text": {
+                                "fr": "Une section longue liste ses étapes sous son titre, dans le sommaire : voyez les [questions fréquentes](@section:faq).",
+                                "en": "A long section lists its steps under its title, in the contents: see the [frequently asked questions](@section:faq)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "about-blocks",
+                    "title": { "fr": "Les encadrés", "en": "Boxes" },
+                    "text": {
+                        "fr": "Une étape peut avoir des encadrés, chacun avec sa propre condition :",
+                        "en": "A step can have boxes, each with its own condition:"
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "text": { "fr": "une **précision** ;", "en": "a **note**;" }
+                        },
+                        {
+                            "kind": "exception",
+                            "text": {
+                                "fr": "une **exception**, qui change la règle ;",
+                                "en": "an **exception**, which changes the rule;"
+                            }
+                        },
+                        {
+                            "kind": "tip",
+                            "text": { "fr": "un **conseil** de jeu.", "en": "a game **tip**." }
+                        }
+                    ]
+                },
+                {
+                    "id": "about-material",
+                    "title": {
+                        "fr": "Matériel, glossaire, recherche",
+                        "en": "Components, glossary, search"
+                    },
+                    "text": {
+                        "fr": "Le matériel a des sous-types : une [carte du marché](@comp:market-card) est une [carte d’action](@comp:action-card). Les termes du glossaire ont une icône, comme la [Recherche](@term:research). La recherche du lecteur trouve le matériel, le glossaire et la [FAQ](@section:faq).",
+                        "en": "Components have sub-types: a [market card](@comp:market-card) is an [action card](@comp:action-card). Glossary terms have an icon, like [Research](@term:research). The reader’s search finds components, glossary terms and the [FAQ](@section:faq)."
+                    }
+                },
+                {
+                    "id": "about-languages",
+                    "title": { "fr": "Deux langues", "en": "Two languages" },
+                    "text": {
+                        "fr": "Le paquet est en français et en anglais. Les cartes ont une image par langue : changez la langue des règles et regardez la [carte agrandie](@section:components-card).",
+                        "en": "The package is in French and in English. Cards have one image per language: change the rules language and look at the [enlarged card](@section:components-card)."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "resources",
+            "type": "resources",
+            "title": { "fr": "Ressources", "en": "Resources" },
+            "steps": [
+                {
+                    "id": "resources-package",
+                    "title": { "fr": "Le paquet", "en": "The package" },
+                    "text": {
+                        "fr": "Le paquet est dans le dépôt Ludex, dans `examples/demo-ex-machina`. Ses images sont dessinées par le script `scripts/build-demo-ex-machina.ts`, qui écrit aussi les zones des scènes.",
+                        "en": "The package is in the Ludex repository, in `examples/demo-ex-machina`. Its images are drawn by the script `scripts/build-demo-ex-machina.ts`, which also writes the zones of the scenes."
+                    }
+                },
+                {
+                    "id": "resources-status",
+                    "title": { "fr": "Un prototype", "en": "A prototype" },
+                    "text": {
+                        "fr": "Les règles sont une première version : elles ne sont ni équilibrées ni testées. Les nombres (coûts, prestige, quantités) sont des propositions.",
+                        "en": "The rules are a first version: they are neither balanced nor playtested. The numbers (costs, prestige, quantities) are proposals."
+                    }
+                }
+            ]
+        }
+    ]
+}

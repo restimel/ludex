@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330" font-family="Georgia, serif">
+<polygon points="150,5 288.6,85 288.6,245 150,325 11.4,245 11.4,85" fill="#2e2925"/><polygon points="150,17 278.2,91 278.2,239 150,313 21.8,239 21.8,91" fill="#dccb9f" stroke="#3f7f73" stroke-width="8"/>
+<circle cx="150" cy="62" r="25" fill="#2e2925" stroke="#4a8fc9" stroke-width="5"/><text x="150" y="70.5" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">3</text>
+<g transform="translate(95,92) scale(0.9167000000000001)"><rect x="16" y="36" width="64" height="64" rx="12" fill="none" stroke="#3f7f73" stroke-width="7"/><circle cx="36" cy="56" r="7" fill="#3f7f73"/><circle cx="60" cy="80" r="7" fill="#3f7f73"/><polygon points="88,12 92.3,12.4 94.9,17.3 98,19 103.6,18.4 106.3,21.8 104.7,27.1 105.7,30.5 110,34 109.6,38.3 104.7,40.9 103,44 103.6,49.6 100.2,52.3 94.9,50.7 91.5,51.7 88,56 83.7,55.6 81.1,50.7 78,49 72.4,49.6 69.7,46.2 71.3,40.9 70.3,37.5 66,34 66.4,29.7 71.3,27.1 73,24 72.4,18.4 75.8,15.7 81.1,17.3 84.5,16.3" fill="#3f7f73" stroke="#3f7f73" stroke-width="2"/><circle cx="88" cy="34" r="6.6" fill="#ecdfc0" stroke="#3f7f73" stroke-width="2"/></g>
+<text x="150" y="230" font-size="24" fill="#3f7f73" text-anchor="middle" font-weight="bold">Ingénieur du</text>
+<text x="150" y="258" font-size="24" fill="#3f7f73" text-anchor="middle" font-weight="bold">hasard</text>
+</svg>

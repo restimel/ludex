@@ -1,0 +1,26 @@
+{
+    "format": 1,
+    "packages": [
+        {
+            "id": "demo-ex-machina",
+            "path": "demo-ex-machina",
+            "title": {
+                "fr": "Demo ex Machina",
+                "en": "Demo ex Machina"
+            },
+            "languages": ["fr", "en"],
+            "players": {
+                "min": 2,
+                "max": 5
+            },
+            "duration": {
+                "min": 60,
+                "max": 90
+            },
+            "cover": "demo-ex-machina/assets/cover.svg",
+            "designers": ["Benoit Mariat"],
+            "year": 2026,
+            "version": "0.1"
+        }
+    ]
+}
