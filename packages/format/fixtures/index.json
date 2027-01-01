@@ -1,0 +1,25 @@
+{
+    "format": 1,
+    "packages": [
+        {
+            "id": "demo-orchard",
+            "path": "demo",
+            "title": {
+                "fr": "Verger (démo)",
+                "en": "Orchard (demo)"
+            },
+            "languages": ["fr", "en"],
+            "players": {
+                "min": 2,
+                "max": 4
+            },
+            "duration": {
+                "min": 15,
+                "max": 20
+            },
+            "cover": "demo/assets/table.svg",
+            "designers": ["Ludex"],
+            "version": "1.0"
+        }
+    ]
+}

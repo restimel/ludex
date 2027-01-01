@@ -1,0 +1,11 @@
+{
+    "extends": "@vue/tsconfig/tsconfig.json",
+    "include": ["src/**/*"],
+    "compilerOptions": {
+        "lib": ["ES2022"],
+        "types": ["node"],
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "tsBuildInfoFile": "../../node_modules/.tmp/format.tsbuildinfo"
+    }
+}

@@ -1,0 +1,235 @@
+{
+    "$schema": "../../schema/ludex.schema.json",
+    "format": 1,
+    "id": "demo-orchard",
+    "version": "1.0",
+    "languages": ["fr", "en"],
+    "game": {
+        "title": {
+            "fr": "Verger (démo)",
+            "en": "Orchard (demo)"
+        },
+        "description": {
+            "fr": "Un jeu fictif qui sert d'exemple au format Ludex.",
+            "en": "A made-up game that serves as an example of the Ludex format."
+        },
+        "designers": ["Ludex"],
+        "players": {
+            "min": 2,
+            "max": 4
+        },
+        "duration": {
+            "min": 15,
+            "max": 20
+        },
+        "cover": "table",
+        "credits": [
+            {
+                "role": {
+                    "fr": "Auteur",
+                    "en": "Designer"
+                },
+                "names": ["Ludex"]
+            }
+        ]
+    },
+    "modules": [
+        {
+            "id": "storm",
+            "kind": "variant",
+            "name": {
+                "fr": "Orage",
+                "en": "Storm"
+            },
+            "description": {
+                "fr": "Un orage fait tomber des pommes du [verger](@zone:orchard).",
+                "en": "A storm knocks apples off the [orchard](@zone:orchard)."
+            }
+        }
+    ],
+    "assets": [
+        {
+            "id": "table",
+            "path": "assets/table.svg",
+            "width": 800,
+            "height": 500,
+            "alt": {
+                "fr": "La table de jeu",
+                "en": "The game table"
+            }
+        },
+        {
+            "id": "apple",
+            "path": "assets/apple.svg",
+            "width": 120,
+            "height": 120
+        }
+    ],
+    "scenes": [
+        {
+            "id": "table",
+            "asset": "table",
+            "zones": [
+                {
+                    "id": "orchard",
+                    "label": {
+                        "fr": "Verger",
+                        "en": "Orchard"
+                    },
+                    "rect": {
+                        "x": 0.1,
+                        "y": 0.1,
+                        "width": 0.3,
+                        "height": 0.3
+                    }
+                },
+                {
+                    "id": "market",
+                    "label": {
+                        "fr": "Marché",
+                        "en": "Market"
+                    },
+                    "rect": {
+                        "x": 0.6,
+                        "y": 0.1,
+                        "width": 0.3,
+                        "height": 0.3
+                    },
+                    "when": {
+                        "players": [3, 4]
+                    }
+                },
+                {
+                    "id": "supply",
+                    "label": {
+                        "fr": "Réserve",
+                        "en": "Supply"
+                    },
+                    "polygon": [
+                        [0.35, 0.6],
+                        [0.65, 0.6],
+                        [0.65, 0.9],
+                        [0.35, 0.9]
+                    ]
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "id": "apple",
+            "name": {
+                "fr": "Pomme",
+                "en": "Apple"
+            },
+            "asset": "apple",
+            "quantity": [
+                {
+                    "players": [2],
+                    "count": 20
+                },
+                {
+                    "players": [3, 4],
+                    "count": 30
+                }
+            ]
+        }
+    ],
+    "glossary": [
+        {
+            "id": "picker",
+            "name": {
+                "fr": "Cueilleur",
+                "en": "Picker"
+            },
+            "definition": {
+                "fr": "La personne dont c'est le tour.",
+                "en": "The person whose turn it is."
+            }
+        }
+    ],
+    "sections": [
+        {
+            "id": "setup",
+            "type": "setup",
+            "title": {
+                "fr": "Mise en place",
+                "en": "Setup"
+            },
+            "scene": "table",
+            "steps": [
+                {
+                    "id": "setup-apples",
+                    "text": {
+                        "fr": "Placez les [pommes](@comp:apple) dans la [réserve](@zone:supply).",
+                        "en": "Put the [apples](@comp:apple) in the [supply](@zone:supply)."
+                    },
+                    "blocks": [
+                        {
+                            "kind": "note",
+                            "when": {
+                                "players": [3, 4]
+                            },
+                            "text": {
+                                "fr": "Ouvrez aussi le [marché](@zone:market).",
+                                "en": "Also open the [market](@zone:market)."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "gameplay",
+            "type": "gameplay",
+            "title": {
+                "fr": "Tour de jeu",
+                "en": "Gameplay"
+            },
+            "scene": "table",
+            "flow": "loop",
+            "repeat": {
+                "fr": "Jusqu'à ce que le verger soit vide",
+                "en": "Until the orchard is empty"
+            },
+            "children": [
+                {
+                    "id": "pick",
+                    "title": {
+                        "fr": "Cueillir",
+                        "en": "Pick"
+                    },
+                    "steps": [
+                        {
+                            "id": "pick-apple",
+                            "text": {
+                                "fr": "Le [cueilleur](@term:picker) prend 1 pomme du [verger](@zone:orchard).",
+                                "en": "The [picker](@term:picker) takes 1 apple from the [orchard](@zone:orchard)."
+                            },
+                            "focus": ["comp:apple"]
+                        }
+                    ]
+                },
+                {
+                    "id": "storm-phase",
+                    "title": {
+                        "fr": "Orage",
+                        "en": "Storm"
+                    },
+                    "when": {
+                        "module": "storm"
+                    },
+                    "steps": [
+                        {
+                            "id": "storm-drop",
+                            "text": {
+                                "fr": "Remettez 1 pomme du verger dans la réserve. Voir [la mise en place](@section:setup).",
+                                "en": "Put 1 apple from the orchard back in the supply. See [setup](@section:setup)."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,187 @@
+/*
+ * Design tokens. This is the only file that holds raw colors and sizes
+ * (Stylelint enforces it). Components use the variables below, never values.
+ * The light theme is the default; the dark theme follows the system setting.
+ * A game can change the accent and the highlight (see "Theme of a game").
+ */
+:root {
+    /* Palette: neutral greys, a rust accent, and a gold highlight */
+    --palette-white: #fff;
+    --palette-black: #000;
+    --palette-grey-50: #f8f8f7;
+    --palette-grey-100: #f1f1ef;
+    --palette-grey-200: #e5e4e1;
+    --palette-grey-300: #d4d3cf;
+    --palette-grey-500: #77736c;
+    --palette-grey-700: #44413c;
+    --palette-grey-900: #1c1b19;
+    --palette-night-950: #121211;
+    --palette-night-900: #1a1a18;
+    --palette-night-800: #242422;
+    --palette-night-700: #34332f;
+    --palette-rust-700: #a3360f;
+    --palette-rust-600: #c2410c;
+    --palette-rust-400: #f08a4b;
+    --palette-gold-500: #e0a526;
+    --palette-gold-300: #f2cf7a;
+    --palette-blue-600: #2563a8;
+    --palette-blue-300: #8fb6dd;
+    --palette-green-600: #2f7d4a;
+    --palette-green-300: #8fd0a4;
+    --palette-red-600: #c62828;
+    --palette-red-400: #ef7676;
+
+    /* Surfaces and text */
+    --color-bg: var(--palette-grey-50);
+    --color-surface: var(--palette-white);
+    --color-surface-muted: var(--palette-grey-100);
+    --color-surface-hover: var(--palette-grey-100);
+    --color-border: var(--palette-grey-200);
+    --color-border-strong: var(--palette-grey-300);
+    --color-text: var(--palette-grey-900);
+    --color-text-muted: var(--palette-grey-500);
+    --color-accent: var(--palette-rust-600);
+    --color-accent-hover: var(--palette-rust-700);
+    --color-accent-soft: rgb(194 65 12 / 10%);
+    --color-accent-text: var(--palette-white);
+    --color-header-bg: rgb(255 255 255 / 85%);
+
+    /* Kinds of blocks in the rules, and error messages */
+    --color-note: var(--palette-blue-600);
+    --color-note-soft: rgb(37 99 168 / 7%);
+    --color-exception: var(--palette-red-600);
+    --color-exception-soft: rgb(198 40 40 / 7%);
+    --color-tip: var(--palette-green-600);
+    --color-tip-soft: rgb(47 125 74 / 8%);
+    --color-danger: var(--palette-red-600);
+
+    /* Highlight of a zone or element on a scene */
+    --color-highlight: var(--palette-gold-500);
+    --color-highlight-soft: rgb(224 165 38 / 25%);
+    --color-zone-related: rgb(255 255 255 / 85%);
+    --color-zone-inactive: rgb(20 16 12 / 62%);
+    --color-label-bg: var(--palette-grey-900);
+    --color-label-text: var(--palette-white);
+    --color-label-muted-bg: var(--palette-grey-700);
+    --stroke-zone: 2px;
+    --stroke-connector: 2.5px;
+    --z-header: 5;
+    --z-connector: 10;
+    --z-popover: 20;
+
+    /* Typography */
+    --font-family-base:
+        inter, system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.75rem;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 600;
+    --line-height-base: 1.6;
+    --line-height-tight: 1.25;
+    --letter-spacing-tight: -0.01em;
+    --letter-spacing-caps: 0.06em;
+
+    /* Spacing */
+    --space-px: 1px;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+
+    /* Layout */
+    --size-sidebar: 17rem;
+    --size-nav: 11rem;
+    --size-cover: 9rem;
+    --size-card: 20rem;
+    --size-thumbnail: 5.5rem;
+    --size-popover-height: 70vh;
+    --size-content: 48rem;
+    --size-page: 92rem;
+    --size-header: 3.75rem;
+    --size-control: 2.25rem;
+    --size-handle: 0.75rem;
+
+    /* Shapes */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+    --border-width: 1px;
+    --border-width-strong: 3px;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 4%), 0 6px 16px rgb(0 0 0 / 8%);
+    --shadow-raised: var(--shadow-md);
+    --focus-ring: 0 0 0 3px rgb(194 65 12 / 35%);
+    --pressed-ring: inset 0 0 0 1px var(--color-accent);
+    --underline-highlight: inset 0 -3px 0 var(--color-highlight);
+    --marker-highlight: inset var(--border-width-strong) 0 0 var(--color-highlight);
+    --shadow-crop-shade: 0 0 0 100vmax var(--color-zone-inactive);
+    --transition-fast: 0.15s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: var(--palette-night-950);
+        --color-surface: var(--palette-night-900);
+        --color-surface-muted: var(--palette-night-800);
+        --color-surface-hover: var(--palette-night-800);
+        --color-border: var(--palette-night-700);
+        --color-border-strong: var(--palette-grey-700);
+        --color-text: var(--palette-grey-100);
+        --color-text-muted: var(--palette-grey-300);
+        --color-accent: var(--palette-rust-400);
+        --color-accent-hover: var(--palette-gold-300);
+        --color-accent-soft: rgb(240 138 75 / 14%);
+        --color-accent-text: var(--palette-night-950);
+        --color-header-bg: rgb(26 26 24 / 85%);
+        --color-note: var(--palette-blue-300);
+        --color-note-soft: rgb(143 182 221 / 10%);
+        --color-exception: var(--palette-red-400);
+        --color-exception-soft: rgb(239 118 118 / 10%);
+        --color-tip: var(--palette-green-300);
+        --color-tip-soft: rgb(143 208 164 / 10%);
+        --color-danger: var(--palette-red-400);
+        --color-highlight: var(--palette-gold-300);
+        --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+        --shadow-md: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 16px rgb(0 0 0 / 35%);
+        --focus-ring: 0 0 0 3px rgb(240 138 75 / 45%);
+    }
+}
+
+/*
+ * Theme of a game. While a game with a theme is open, the reader sets
+ * --theme-accent and --theme-highlight on the root element. It also sets
+ * data-theme-accent and data-theme-highlight. The other accent and highlight colors derive
+ * from them: darker for hover, transparent for soft backgrounds, lighter for
+ * the dark theme.
+ */
+:root[data-theme-accent] {
+    --color-accent: var(--theme-accent);
+    --color-accent-hover: color-mix(in oklab, var(--theme-accent) 80%, var(--palette-black));
+    --color-accent-soft: color-mix(in srgb, var(--theme-accent) 10%, transparent);
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 35%, transparent);
+}
+
+:root[data-theme-highlight] {
+    --color-highlight: var(--theme-highlight);
+    --color-highlight-soft: color-mix(in srgb, var(--theme-highlight) 25%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme-accent] {
+        --color-accent: color-mix(in oklab, var(--theme-accent) 60%, var(--palette-white));
+        --color-accent-hover: color-mix(in oklab, var(--theme-accent) 40%, var(--palette-white));
+        --color-accent-soft: color-mix(in srgb, var(--theme-accent) 18%, transparent);
+        --focus-ring: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 55%, transparent);
+    }
+
+    :root[data-theme-highlight] {
+        --color-highlight: color-mix(in oklab, var(--theme-highlight) 60%, var(--palette-white));
+    }
+}

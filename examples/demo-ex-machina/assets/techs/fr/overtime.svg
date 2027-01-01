@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330" font-family="Georgia, serif">
+<polygon points="150,5 288.6,85 288.6,245 150,325 11.4,245 11.4,85" fill="#2e2925"/><polygon points="150,17 278.2,91 278.2,239 150,313 21.8,239 21.8,91" fill="#dccb9f" stroke="#3f7f73" stroke-width="8"/>
+<circle cx="150" cy="62" r="25" fill="#2e2925" stroke="#4a8fc9" stroke-width="5"/><text x="150" y="70.5" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">3</text>
+<g transform="translate(95,92) scale(0.9167000000000001)"><circle cx="54" cy="66" r="34" fill="none" stroke="#3f7f73" stroke-width="8"/><path d="M54 66 v-20 M54 66 h15" stroke="#3f7f73" stroke-width="7" stroke-linecap="round"/><path d="M98 14 v28 M84 28 h28" stroke="#3f7f73" stroke-width="8" stroke-linecap="round"/></g>
+<text x="150" y="230" font-size="24" fill="#3f7f73" text-anchor="middle" font-weight="bold">Heures</text>
+<text x="150" y="258" font-size="24" fill="#3f7f73" text-anchor="middle" font-weight="bold">supplémentaires</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#e9dcc3"/>
+  <rect x="80" y="50" width="240" height="150" rx="12" fill="#7aa35a"/>
+  <text x="200" y="135" font-size="28" text-anchor="middle">Orchard</text>
+  <rect x="480" y="50" width="240" height="150" rx="12" fill="#c98b3c"/>
+  <text x="600" y="135" font-size="28" text-anchor="middle">Market</text>
+  <rect x="280" y="300" width="240" height="150" rx="12" fill="#b8b0a2"/>
+  <text x="400" y="385" font-size="28" text-anchor="middle">Supply</text>
+</svg>

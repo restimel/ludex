@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Editors and local tools
+.idea
+.vscode
+.claude/
+
+# Game material stays out of the repository until the rights are settled:
+# official rules (PDF) and Ludex packages.
+*.pdf
+games/
+sources/

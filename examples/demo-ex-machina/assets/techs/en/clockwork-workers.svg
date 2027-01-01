@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330" font-family="Georgia, serif">
+<polygon points="150,5 288.6,85 288.6,245 150,325 11.4,245 11.4,85" fill="#2e2925"/><polygon points="150,17 278.2,91 278.2,239 150,313 21.8,239 21.8,91" fill="#4a8fc9" stroke="#a87a2e" stroke-width="8"/>
+<circle cx="150" cy="62" r="25" fill="#2e2925" stroke="#4a8fc9" stroke-width="5"/><text x="150" y="70.5" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">10</text>
+<g transform="translate(95,92) scale(0.9167000000000001)"><g transform="translate(10,22) scale(1.9)"><circle cx="20" cy="8" r="7" fill="#ecdfc0" stroke="#2e2925" stroke-width="1.5"/><path d="M10 17 h20 l6 14 h-5 l-2 -5 v14 h-6 v-10 h-6 v10 h-6 v-14 l-2 5 h-5 z" fill="#ecdfc0" stroke="#2e2925" stroke-width="1.5"/></g><circle cx="96" cy="44" r="11" fill="none" stroke="#ecdfc0" stroke-width="6"/><path d="M96 55 v42 M96 80 h11 M96 92 h9" stroke="#ecdfc0" stroke-width="6" stroke-linecap="round"/></g>
+<text x="150" y="230" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">Clockwork</text>
+<text x="150" y="258" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">Workers</text>
+</svg>

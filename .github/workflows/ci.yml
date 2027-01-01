@@ -1,0 +1,44 @@
+# Checks and tests on every push and merge request. The tests only use the
+# packages committed in packages/format/fixtures (LUDEX_SOURCES=fixtures in
+# playwright.config.ts), never the private packages of games/.
+name: CI
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - name: Format, lint, types and unit tests
+              run: npm run check
+            - name: Build
+              run: npm run build
+
+    e2e:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npx playwright install --with-deps chromium
+            - run: npm run e2e
+              env:
+                  CI: 'true'
+            - uses: actions/upload-artifact@v4
+              if: failure()
+              with:
+                  name: playwright-report
+                  path: |
+                      playwright-report/
+                      test-results/

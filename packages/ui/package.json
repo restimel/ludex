@@ -1,0 +1,14 @@
+{
+    "name": "@ludex/ui",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Ludex design tokens and base components.",
+    "exports": {
+        "./styles/*": "./src/styles/*",
+        "./components/*": "./src/components/*"
+    },
+    "peerDependencies": {
+        "vue": "^3.5.0"
+    }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330" font-family="Georgia, serif">
+<polygon points="150,5 288.6,85 288.6,245 150,325 11.4,245 11.4,85" fill="#2e2925"/><polygon points="150,17 278.2,91 278.2,239 150,313 21.8,239 21.8,91" fill="#d9b062" stroke="#a87a2e" stroke-width="8"/>
+<circle cx="150" cy="62" r="25" fill="#2e2925" stroke="#4a8fc9" stroke-width="5"/><text x="150" y="70.5" font-size="24" fill="#ecdfc0" text-anchor="middle" font-weight="bold">6</text>
+<g transform="translate(95,92) scale(0.9167000000000001)"><path d="M48 18 v92 M24 32 h48 M28 48 h40" stroke="#2e2925" stroke-width="7" stroke-linecap="round"/><path d="M96 22 l-18 34 h16 l-14 36" stroke="#2e2925" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="150" y="236" font-size="24" fill="#2e2925" text-anchor="middle" font-weight="bold">Telegraph</text>
+</svg>
